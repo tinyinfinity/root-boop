@@ -21,85 +21,120 @@ if(GA_ID){const a=document.createElement('script');a.async=true;a.src='https://w
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&display=swap" rel="stylesheet">
 <style>
 /* Theme and layout */
-:root{color-scheme:light;--bg:#eef3f8;--ink:#14233b;--soft:#52637d;--hole:#d7e0ea;--btn:#fff;--line:#d5e0ec;--blue:#1f5fae;--hover:#dcebf9;--ring:#e8590c;--good:#147d59;--goodbg:#dff3e9;--warn:#a54b16;--warnbg:#fff0db;--danger:#bd443b;--shadow:0 2px 5px #14233b14;padding-top:env(safe-area-inset-top,0px)}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#101a2b;--ink:#eaf1fb;--soft:#a5b5cd;--hole:#1c2a42;--btn:#223352;--line:#344763;--blue:#2969b4;--hover:#30496d;--ring:#ffb066;--good:#8de2bc;--goodbg:#173d35;--warn:#ffc58d;--warnbg:#49301f;--shadow:0 2px 5px #0003}}
-:root[data-theme="dark"]{color-scheme:dark;--bg:#101a2b;--ink:#eaf1fb;--soft:#a5b5cd;--hole:#1c2a42;--btn:#223352;--line:#344763;--blue:#2969b4;--hover:#30496d;--ring:#ffb066;--good:#8de2bc;--goodbg:#173d35;--warn:#ffc58d;--warnbg:#49301f;--shadow:0 2px 5px #0003}
+:root{color-scheme:light;--bg:#eef3f8;--ink:#14233b;--soft:#52637d;--hole:#d7e0ea;--btn:#fff;--line:#d5e0ec;--blue:#1f5fae;--accent:#1f5fae;--hover:#dcebf9;--ring:#e8590c;--good:#147d59;--goodbg:#dff3e9;--warn:#a54b16;--warnbg:#fff0db;--danger:#bd443b;--shadow:0 2px 5px #14233b14;padding-top:env(safe-area-inset-top,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#101a2b;--ink:#eaf1fb;--soft:#a5b5cd;--hole:#1c2a42;--btn:#223352;--line:#344763;--blue:#2969b4;--accent:#8fc5ff;--hover:#30496d;--ring:#ffb066;--good:#8de2bc;--goodbg:#173d35;--warn:#ffc58d;--warnbg:#49301f;--shadow:0 2px 5px #0003}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#101a2b;--ink:#eaf1fb;--soft:#a5b5cd;--hole:#1c2a42;--btn:#223352;--line:#344763;--blue:#2969b4;--accent:#8fc5ff;--hover:#30496d;--ring:#ffb066;--good:#8de2bc;--goodbg:#173d35;--warn:#ffc58d;--warnbg:#49301f;--shadow:0 2px 5px #0003}
 *{box-sizing:border-box}[hidden]{display:none!important}
-body{margin:0;padding-bottom:90px;background:var(--bg);color:var(--ink);font:500 1rem "Bricolage Grotesque",system-ui,sans-serif}
-main{width:min(94vw,480px);margin:auto;padding:16px 0}
-header{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
-.title{display:flex;align-items:center;gap:9px}h1{margin:0;font-size:2.1rem;font-weight:800;letter-spacing:-.04em}h2{font-size:1.6rem;margin:8px 0}p{margin:6px 0;color:var(--soft);line-height:1.4}a{color:inherit}
-.base-card{padding:10px 14px;background:var(--btn);border:1px solid var(--line);border-radius:14px;text-align:center;box-shadow:var(--shadow)}#base{font-size:2.6rem;font-weight:800;line-height:1}.base-card p,#date{font-size:.78rem}
+body{margin:0;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:500 1rem "Bricolage Grotesque",system-ui,sans-serif}
+main{width:min(94vw,480px);width:min(94vw,480px,max(290px,calc(100svh - 335px)));margin:0 auto;padding:16px 0 10px;container-type:inline-size}
+h1{margin:0;font-size:clamp(1.55rem,6vw,2.15rem);font-weight:800;letter-spacing:-.045em}
+h2{font-size:1.6rem;margin:8px 0}p{margin:6px 0;color:var(--soft);line-height:1.4}a{color:inherit}
 
-/* Board and progress */
-.progress-head{display:flex;justify-content:space-between;margin:14px 0 6px;color:var(--soft);font-size:.8rem}.progress-head strong{color:var(--ink)}
-progress{display:block;width:100%;height:6px;border:0;border-radius:20px;background:var(--hole);overflow:hidden;appearance:none}progress::-webkit-progress-bar{background:var(--hole)}progress::-webkit-progress-value{background:var(--blue);border-radius:20px;transition:width .2s}progress::-moz-progress-bar{background:var(--blue)}
-#board{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:14px 0 8px;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;container-type:inline-size}
+/* Header */
+header{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}
+.title{display:flex;align-items:center;gap:7px}.subtitle{font-size:.85rem;margin:4px 0}#date{font-size:.75rem;margin:3px 0}
+.base-card{display:flex;align-items:center;padding:9px 10px;background:var(--btn);border:1px solid var(--line);border-radius:14px;text-align:center;box-shadow:var(--shadow);flex-shrink:0}
+.base-card>div{padding:0 9px}.base-card>div+div{border-left:1px solid var(--line)}
+.base-card b{display:block;font-size:clamp(1.5rem,4.8vw,1.95rem);font-weight:800;line-height:1.1;letter-spacing:-.035em}
+.base-card span{display:block;font-size:.68rem;color:var(--soft);white-space:nowrap;margin-top:4px}
+#target{color:var(--accent)}.instructions{font-size:.92rem;margin:0;line-height:1.4}
+
+/* Game board */
+#board{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:12px 0 5px;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;container-type:inline-size}
 .c{aspect-ratio:1;min-width:0;border:0;border-radius:18%;padding:0;background:var(--hole);color:#14233b;font:800 clamp(1rem,5vw,1.8rem) "Bricolage Grotesque",system-ui,sans-serif;font-size:clamp(1rem,6.5cqw,1.8rem);cursor:grab;touch-action:none;transition:transform .12s,filter .12s,box-shadow .12s}
 .l0{background:#cdeee3}.l1{background:#9fdccf}.l2{background:#77c3e0}.l3{background:#f7d46b}.l4{background:#f7a35c}.l5{background:#e8667a}.l6{background:#1f5fae;color:#fff}.l7{background:#123c72;color:#fff}
-.c:disabled{cursor:default}.sel{outline:4px solid var(--ring);outline-offset:1px;transform:scale(.94)}.ok{box-shadow:inset 0 0 0 3px #14233b,inset 0 0 0 5px #ffffffa6}.drag{position:relative;z-index:2;pointer-events:none;transition:none;box-shadow:0 12px 22px #14233b40}
-#msg{display:grid;place-items:center;min-height:42px;padding:8px;margin:8px 0 12px;border-radius:10px;text-align:center;color:var(--soft);font-size:.9rem}#msg[data-kind="warning"]{background:var(--warnbg);color:var(--warn)}#msg[data-kind="success"]{background:var(--goodbg);color:var(--good);font-weight:800}
+.c:disabled{cursor:default}.sel{outline:4px solid var(--ring);outline-offset:1px;transform:scale(.94)}.ok{box-shadow:inset 0 0 0 3px #14233b,inset 0 0 0 5px #ffffffa6}
+.drag{position:relative;z-index:2;pointer-events:none;transition:none;box-shadow:0 12px 22px #14233b40}
+#msg{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px;min-height:34px;padding:6px;margin:3px 0 9px;border-radius:10px;text-align:center;color:var(--soft);font-size:.85rem}
+#msg[data-kind="warning"]{background:var(--warnbg);color:var(--warn)}#msg[data-kind="success"]{background:var(--goodbg);color:var(--good);font-weight:800}
+#resultsbtn{border:0;background:none;color:var(--good);font:800 .85rem inherit;font-family:inherit;text-decoration:underline;padding:4px;cursor:pointer}
 
 /* Buttons */
-button,summary,a{touch-action:manipulation;-webkit-tap-highlight-color:transparent}button{font-family:inherit;cursor:pointer}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--ring);outline-offset:3px}
-.row{display:flex;gap:8px}.action,.go,.pill{display:flex;align-items:center;justify-content:center;gap:6px;padding:12px 7px;border:1px solid var(--line);border-radius:12px;background:var(--btn);color:var(--ink);font:800 .92rem "Bricolage Grotesque",system-ui,sans-serif;box-shadow:var(--shadow);transition:background .15s,color .15s,transform .12s,box-shadow .15s}
-.action{flex:1;min-width:0;min-height:48px}.go{width:100%;min-height:48px;margin-top:12px}.primary,.go{background:var(--blue);color:#fff;border-color:transparent}.danger{background:var(--danger);color:#fff;border-color:transparent}.action:disabled{opacity:.42;cursor:not-allowed;box-shadow:none}
-.action svg,.go svg,.pill svg{width:17px;height:17px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-#helpbtn,.x{display:grid;place-items:center;width:30px;height:30px;padding:0;border:2px solid var(--soft);border-radius:50%;background:transparent;color:var(--ink);font-weight:800;transition:background .15s,transform .12s}#helpbtn{position:relative}#helpbtn::after{content:"";position:absolute;inset:-8px}.x{position:absolute;top:12px;right:12px;width:36px;height:36px;border:0;background:var(--hole);font:500 1.5rem system-ui,sans-serif}
-.utility{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:12px 0}.pill{padding:8px 13px;font-size:.8rem;border-radius:30px;box-shadow:none;color:var(--soft)}#resultsbtn{background:var(--goodbg);color:var(--good);border-color:transparent}
-@media(hover:hover){.action:not(:disabled):hover,.pill:hover,.x:hover,#helpbtn:hover{background:var(--hover);color:var(--ink)}.primary:not(:disabled):hover,.go:hover{background:#194f94;color:#fff}.danger:not(:disabled):hover{background:#a9332a;color:#fff}#reset:not(:disabled):hover{background:var(--warnbg);color:var(--warn)}.action:not(:disabled):hover,.go:hover{transform:translateY(-1px);box-shadow:0 5px 10px #14233b20}.c:not(:disabled):not(.drag):hover{filter:brightness(1.045)}.bmc:hover{background:#ffea70}footer a:hover,summary:hover{color:var(--blue)}}
-.action:not(:disabled):active,.go:active,.pill:active,.x:active,#helpbtn:active,.bmc:active{transform:scale(.96);box-shadow:none}.action:not(:disabled):active,.pill:active,.x:active,#helpbtn:active{background:var(--hover)}.primary:not(:disabled):active,.go:active{background:#123c72;color:#fff}.danger:not(:disabled):active{background:#902d25;color:#fff}.action.feedback:not(:disabled),.go.feedback{background:var(--goodbg);color:var(--good)}
+button,summary,a{touch-action:manipulation;-webkit-tap-highlight-color:transparent}button{font-family:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--ring);outline-offset:3px}
+.row{display:flex;gap:8px}.actions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.action,.go{display:flex;align-items:center;justify-content:center;gap:6px;padding:12px 7px;border:1px solid var(--line);border-radius:12px;background:var(--btn);color:var(--ink);font:800 .92rem "Bricolage Grotesque",system-ui,sans-serif;box-shadow:var(--shadow);transition:background .15s,color .15s,transform .12s,box-shadow .15s}
+.action{flex:1;min-width:0;min-height:46px}.actions .action{flex-direction:column;gap:4px;padding:8px 3px;font-size:.78rem;white-space:nowrap;min-height:53px}
+.go{width:100%;min-height:48px;margin-top:12px}.primary,.go{background:var(--blue);color:#fff;border-color:transparent}.danger{background:var(--danger);color:#fff;border-color:transparent}
+.action:disabled{opacity:.43;cursor:not-allowed;box-shadow:none}
+.action svg,.go svg{width:19px;height:19px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#helpbtn,.x{display:grid;place-items:center;width:26px;height:26px;padding:0;border:2px solid var(--soft);border-radius:50%;background:transparent;color:var(--ink);font-weight:800;transition:background .15s,transform .12s}
+#helpbtn{position:relative}#helpbtn::after{content:"";position:absolute;inset:-9px}.x{position:absolute;top:12px;right:12px;width:36px;height:36px;border:0;background:var(--hole);font:500 1.5rem system-ui,sans-serif}
+@media(hover:hover){.action:not(:disabled):hover,.x:hover,#helpbtn:hover{background:var(--hover);color:var(--ink)}.primary:not(:disabled):hover,.go:hover{background:#194f94;color:#fff}.danger:not(:disabled):hover{background:#a9332a;color:#fff}#reset:not(:disabled):hover{background:var(--warnbg);color:var(--warn)}.action:not(:disabled):hover,.go:hover{transform:translateY(-2px);box-shadow:0 5px 10px #14233b20}.c:not(:disabled):not(.drag):hover{filter:brightness(1.045)}.bmc:hover{background:#ffea70}footer a:hover,summary:hover{color:var(--accent)}}
+.action:not(:disabled):active,.go:active,.x:active,#helpbtn:active,.bmc:active{transform:scale(.95);box-shadow:none}
+.action:not(:disabled):active,.x:active,#helpbtn:active{background:var(--hover)}.primary:not(:disabled):active,.go:active{background:#123c72;color:#fff}.danger:not(:disabled):active{background:#902d25;color:#fff}.action.feedback:not(:disabled),.go.feedback{background:var(--goodbg);color:var(--good)}
 
 /* Stats and dialogs */
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:14px 0}.stats div{padding:11px 3px;border-radius:12px;background:var(--btn);text-align:center;color:var(--soft);font-size:.72rem}.stats b{display:block;color:var(--ink);font-size:1.35rem;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.03em}
-.lifetime{grid-template-columns:repeat(2,minmax(0,1fr))}.lifetime div{padding:15px 6px;border:1px solid var(--line)}.lifetime b{font-size:1.85rem}.note{font-size:.78rem}#storage-note{color:var(--warn);text-align:center}
-.bmc{display:block;text-align:center;margin:14px 0;padding:12px;border-radius:12px;background:#ffdd00;color:#14233b;font-weight:800;text-decoration:none;transition:background .15s,transform .12s}
-dialog{width:min(92vw,410px);max-height:85vh;overflow:auto;border:1px solid var(--line);border-radius:20px;padding:24px;background:var(--bg);color:var(--ink);text-align:center;box-shadow:0 20px 70px #0003}dialog::backdrop{background:#0a1423a6;backdrop-filter:blur(3px)}dialog .row{margin-top:14px}dialog input,dialog textarea{width:100%;padding:12px;margin-bottom:10px;border:1px solid var(--line);border-radius:10px;background:var(--btn);color:var(--ink);font:inherit;font-size:16px}dialog textarea{min-height:100px;resize:vertical}
-#help{text-align:left}#help h2{padding-right:30px}.demo{display:flex;justify-content:center;align-items:center;gap:12px;margin:18px 0;font-size:1.4rem}.demo b{display:grid;place-items:center;width:56px;height:56px;border-radius:12px;color:#14233b}ol{padding-left:20px}li{margin-bottom:9px}details{border-top:1px solid var(--line);padding:11px 0}summary{cursor:pointer;font-weight:800}
-#final{display:grid;place-items:center;width:96px;height:96px;margin:4px auto 12px;border-radius:22px;background:#1f5fae;color:#fff;font-size:2rem;font-weight:800;box-shadow:0 7px 20px #1f5fae38}#score h2{font-size:2rem;letter-spacing:-.04em}.next{padding:10px;margin-top:12px;background:var(--btn);border-radius:12px;font-size:.85rem}
-footer{position:fixed;left:0;right:0;bottom:0;z-index:5;padding:12px 10px calc(12px + env(safe-area-inset-bottom,0px));background:var(--btn);border-top:1px solid var(--line);color:var(--soft);text-align:center;font-size:.76rem}footer a{font-weight:800;text-decoration:none}
-@media(max-width:360px){#board{gap:6px}.action{font-size:.8rem;gap:4px}.action svg{width:14px;height:14px}.stats{gap:5px}.stats b{font-size:1.15rem}.stats div{font-size:.66rem}}
-@media(min-width:600px) and (max-height:850px){main{width:min(94vw,420px);padding-top:12px}}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:14px 0}
+.stats div{padding:11px 3px;border-radius:12px;background:var(--btn);text-align:center;color:var(--soft);font-size:.72rem}
+.stats b{display:block;color:var(--ink);font-size:1.35rem;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+.lifetime{grid-template-columns:repeat(2,minmax(0,1fr))}.lifetime div{padding:15px 6px;border:1px solid var(--line)}.lifetime b{font-size:1.85rem}
+.note{font-size:.78rem}#storage-note{color:var(--warn);text-align:center}
+dialog{width:min(92vw,410px);max-height:85vh;max-height:85dvh;overflow:auto;border:1px solid var(--line);border-radius:20px;padding:24px;background:var(--bg);color:var(--ink);text-align:center;box-shadow:0 20px 70px #0003}
+dialog::backdrop{background:#0a1423a6;backdrop-filter:blur(3px)}dialog .row{margin-top:14px}
+dialog input,dialog textarea{width:100%;padding:12px;margin-bottom:10px;border:1px solid var(--line);border-radius:10px;background:var(--btn);color:var(--ink);font:inherit;font-size:16px}
+dialog textarea{min-height:100px;resize:vertical}
+#help{text-align:left}#help h2{padding-right:30px}.demo{display:flex;justify-content:center;align-items:center;gap:12px;margin:18px 0;font-size:1.4rem}
+.demo b{display:grid;place-items:center;width:56px;height:56px;border-radius:12px;color:#14233b}
+ol{padding-left:20px}li{margin-bottom:9px}details{border-top:1px solid var(--line);padding:11px 0}summary{cursor:pointer;font-weight:800}
+#final{display:grid;place-items:center;width:96px;height:96px;margin:4px auto 12px;border-radius:22px;background:#1f5fae;color:#fff;font-size:2rem;font-weight:800;box-shadow:0 7px 20px #1f5fae38}
+#score h2{font-size:2rem;letter-spacing:-.04em}.next{padding:10px;margin-top:12px;background:var(--btn);border-radius:12px;font-size:.85rem}
+
+/* Support button and footer */
+.bmc{display:block;text-align:center;margin:13px 0 0;padding:12px;border-radius:12px;background:#ffdd00;color:#14233b;font-weight:800;text-decoration:none;transition:background .15s,transform .12s}
+footer{margin-top:auto;padding:10px 8px calc(10px + env(safe-area-inset-bottom,0px));background:var(--btn);border-top:1px solid var(--line);color:var(--soft);text-align:center;font-size:.73rem}
+footer a{font-weight:800;text-decoration:none}
+
+/* Responsive layout */
+@container(min-width:440px){.actions .action{flex-direction:row;gap:6px;font-size:.86rem;min-height:46px}}
+@media(max-width:600px){main{padding:12px 0 8px}header{margin-bottom:9px}.bmc{margin-top:10px;padding:11px}}
+@media(max-width:360px){#board{gap:6px}.base-card{padding:8px 5px}.base-card>div{padding:0 6px}.base-card span{font-size:.63rem}.actions{gap:5px}.actions .action{font-size:.72rem}.stats{gap:5px}.stats b{font-size:1.15rem}.stats div{font-size:.66rem}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
 <main>
-<header><div><div class="title"><h1>Rootboop</h1><button id="helpbtn" aria-label="How to play">?</button></div><p>Daily number puzzle</p><p id="date"></p></div><div class="base-card"><div id="base"></div><p>today’s base</p></div></header>
-<p>Combine matching neighbors (up, down, left or right) to double them. Get down to one tile.</p>
-<div class="progress-head"><span id="progress-text">0 of 24 merges</span><span>Goal: <strong id="target"></strong></span></div>
-<progress id="progress" max="24" value="0" aria-label="Puzzle completion"></progress>
-<div id="board" role="group" aria-label="Game board"></div><div id="msg" role="status"></div>
-<div class="row">
+<header>
+<div><div class="title"><h1>Rootboop</h1><button id="helpbtn" aria-label="How to play">?</button></div><p class="subtitle">Daily number puzzle</p><p id="date"></p></div>
+<div class="base-card"><div><b id="base"></b><span>Today's base</span></div><div><b id="target"></b><span>Final tile</span></div></div>
+</header>
+<p class="instructions">Merge matching neighbors (up, down, left or right). Finish with one tile.</p>
+<div id="board" role="group" aria-label="Game board"></div>
+<div id="msg"><span id="message" role="status"></span><button id="resultsbtn" hidden>View results ›</button></div>
+<div class="actions">
 <button id="undo" class="action" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 14-5-5 5-5M4 9h10a6 6 0 0 1 0 12"/></svg>Undo</button>
 <button id="reset" class="action" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 1 2.5 6.3M3 4v8h8"/></svg>Start over</button>
+<button id="statsbtn" class="action"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19v-7M12 19V5M19 19V9M3 21h18"/></svg>My stats</button>
 <button id="share" class="action primary"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V3m-5 5 5-5 5 5M5 13v7h14v-7"/></svg><span aria-live="polite">Share</span></button>
 </div>
-<div class="stats" aria-label="Today's statistics"><div><b id="time">0:00</b>time</div><div><b id="undos">0</b>undos</div><div><b id="resets">0</b>restarts</div><div><b id="streak">0</b>day streak</div></div>
-<div class="utility"><button class="pill" id="statsbtn">My stats</button><button class="pill" id="resultsbtn" hidden>View results</button></div>
 <p id="storage-note" class="note" hidden>Your browser is preventing saved progress. You can still play.</p>
 <a class="bmc" href="https://www.buymeacoffee.com/tinyinfinity" target="_blank" rel="noopener">☕ Buy Me a Coffee</a>
 </main>
 <footer>© 2027 Rootboop. All rights reserved. | <a href="#" id="contactlink">Contact me</a></footer>
 
+<!-- How to play -->
 <dialog id="help" aria-labelledby="htitle"><button class="x" id="hclose" aria-label="Close">×</button><h2 id="htitle">How to play</h2>
 <div class="demo" aria-label="6 and 6 make 12"><b class="l1">6</b>+<b class="l1">6</b>→<b class="l2">12</b></div>
-<ol><li><strong>Match</strong> two equal numbers that touch up, down, left or right.</li><li><strong>Drag</strong> one onto the other, or tap one and then the other. They add together.</li><li><strong>Finish</strong> with one tile. Tiles can’t move into empty spaces.</li></ol>
+<ol><li><strong>Match</strong> two equal numbers that touch up, down, left or right.</li><li><strong>Drag</strong> one onto the other, or tap one and then the other. They add together.</li><li><strong>Finish</strong> with one tile. Tiles can't move into empty spaces.</li></ol>
 <details><summary>What is the daily base?</summary><p>A number from 2 to 9. It never repeats on consecutive days. Every tile is that base doubled some number of times.</p></details>
 <details><summary>Can every puzzle be solved?</summary><p>Yes. A wrong merge can strand a tile, so use Undo.</p></details>
 <details><summary>What is a Perfect Boop?</summary><p>Finish without an undo or restart.</p></details>
 <details><summary>How does the timer work?</summary><p>It starts when you interact with the board and pauses when you leave the page or open a dialog. Restarting keeps your elapsed time.</p></details>
-<button class="go" id="hgo" autofocus>Let’s play</button></dialog>
+<button class="go" id="hgo" autofocus>Let's play</button></dialog>
 
+<!-- Completion screen -->
 <dialog id="score" aria-labelledby="stitle"><button class="x" id="close" aria-label="Close">×</button><div id="final"></div><h2 id="stitle">Solved!</h2><p id="result"></p>
 <div class="stats"><div><b id="stime"></b>time</div><div><b id="sundo"></b>undos</div><div><b id="sreset"></b>restarts</div><div><b id="sstreak"></b>day streak</div></div>
-<button class="go" id="share2" autofocus><span aria-live="polite">Share</span></button><p class="next">Next puzzle in <strong id="next"></strong></p>
+<button class="go" id="share2" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V3m-5 5 5-5 5 5M5 13v7h14v-7"/></svg><span aria-live="polite">Share</span></button>
+<p class="next">Next puzzle in <strong id="next"></strong></p>
 <a class="bmc" href="https://www.buymeacoffee.com/tinyinfinity" target="_blank" rel="noopener">☕ Buy Me a Coffee</a></dialog>
 
+<!-- Player statistics -->
 <dialog id="lifetime" aria-labelledby="ltitle"><button class="x" id="statsclose" aria-label="Close">×</button><h2 id="ltitle">My stats</h2><p>Every little boop counts.</p>
 <div class="stats lifetime"><div><b id="solved-total"></b>Recorded solves</div><div><b id="perfect-total"></b>Perfect Boops</div><div><b id="current-streak"></b>Current streak</div><div><b id="longest-streak"></b>Longest known streak</div><div><b id="avg-time"></b>Average time</div><div><b id="best-time"></b>Best time</div></div>
-<p class="note">Expanded stats are recorded from this update onward. Existing streaks are preserved. Stats are saved in this browser.</p><button class="go" id="statsdone" autofocus>Done</button></dialog>
+<p class="note">Stats are saved in this browser. Recorded solves include games completed since expanded statistics were introduced.</p><button class="go" id="statsdone" autofocus>Done</button></dialog>
 
+<!-- Restart and contact -->
 <dialog id="confirm" aria-labelledby="ctitle"><h2 id="ctitle">Start over?</h2><p>Your board will reset, but your time and undos will be kept. A restart will be recorded.</p><div class="row"><button class="action" id="cancel-reset" autofocus>Keep playing</button><button class="action danger" id="confirm-reset">Start over</button></div></dialog>
 <dialog id="contact" aria-labelledby="contact-title"><h2 id="contact-title">Contact me</h2><form action="https://formspree.io/f/xovjgvvq" method="POST"><input type="hidden" name="_subject" value="Rootboop message"><input name="name" placeholder="Name" aria-label="Name" autocomplete="name" required><input type="email" name="_replyto" placeholder="Email" aria-label="Email" autocomplete="email" required><textarea name="message" placeholder="Message" aria-label="Message" maxlength="500" required></textarea><div class="row"><button class="action primary" type="submit">Send</button><button class="action" type="button" id="cclose">Close</button></div></form></dialog>
 
@@ -111,29 +146,27 @@ const key=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+Stri
 const today=key(new Date()),prev=new Date();prev.setDate(prev.getDate()-1);const yesterday=key(prev);
 function rng(s){let h=2166136261;for(const ch of s){h^=ch.charCodeAt(0);h=Math.imul(h,16777619)}return()=>{h=h+0x6D2B79F5|0;let t=Math.imul(h^h>>>15,1|h);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 
-// Shuffle all eight bases per block, with no repeat across block boundaries.
+// Daily base and solvable board generation.
 function baseBlock(n){const a=[2,3,4,5,6,7,8,9],r=rng('rootboop-base-v2-'+n);for(let i=7;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function dailyBase(date){const [y,m,d]=date.split('-').map(Number),day=Math.floor(Date.UTC(y,m-1,d)/86400000),n=Math.floor(day/8),a=baseBlock(n);if(a[0]===baseBlock(n-1)[7])[a[0],a[1]]=[a[1],a[0]];return a[day-n*8]}
 const R=rng('rootboop-'+today),legacyBase=2+Math.floor(R()*8),base=dailyBase(today);
 const near=i=>[i>4?i-5:-1,i<20?i+5:-1,i%5?i-1:-1,i%5<4?i+1:-1].filter(n=>n>=0);
-
-// Keep the original daily layout; bound retries and use a solvable fallback.
-function make(random=R,b=base){
+function make(){
   for(let t=0;t<6000;t++){
-    const g=Array(25).fill(0);g[Math.floor(random()*25)]=t<3000?64:128;
+    const g=Array(25).fill(0);g[Math.floor(R()*25)]=t<3000?64:128;
     for(let n=1;n<25;n++){
       const opts=[];let sum=0;
       g.forEach((v,i)=>{if(v>1)near(i).forEach(j=>{if(!g[j]){const w=v/(1+near(j).filter(k=>!g[k]).length)**2;opts.push([i,j,w]);sum+=w}})});
       if(!opts.length)break;
-      let r=random()*sum,o=opts.find(x=>(r-=x[2])<=0)||opts[opts.length-1];g[o[0]]/=2;g[o[1]]=g[o[0]];
+      let r=R()*sum,o=opts.find(x=>(r-=x[2])<=0)||opts[opts.length-1];g[o[0]]/=2;g[o[1]]=g[o[0]];
     }
-    if(g.every(Boolean)&&g.includes(1))return g.map(v=>v*b);
+    if(g.every(Boolean)&&g.includes(1))return g.map(v=>v*base);
   }
-  return [2,2,2,1,1,4,8,2,1,1,4,8,8,2,2,2,2,2,1,1,2,2,2,1,1].map(v=>v*b);
+  return [1,1,2,2,4,1,1,2,4,1,2,4,8,4,1,2,4,4,4,2,2,2,2,2,2].map(v=>v*base);
 }
 const start=make(),sum=g=>g.reduce((a,v)=>a+v,0),target=sum(start),count=g=>g.filter(Boolean).length;
 
-// Saved progress, legacy migration and lifetime statistics.
+// Saved progress and lifetime statistics.
 const int=n=>Number.isSafeInteger(n)&&n>=0?n:0,date=d=>typeof d==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(d)?d:'';
 function parse(raw){try{const o=JSON.parse(raw);return o&&typeof o==='object'&&!Array.isArray(o)?o:{}}catch{return {}}}
 function read(){try{return localStorage.getItem(KEY)}catch{return null}}
@@ -157,21 +190,28 @@ const clock=ms=>{const n=Math.floor(ms/1000),h=Math.floor(n/3600),m=Math.floor(n
 function save(){try{const next=JSON.stringify(s);localStorage.setItem(KEY,next);raw=next;$('storage-note').hidden=true}catch{$('storage-note').hidden=false}}
 function refresh(){const next=read();if(next===null||next===raw||parse(next).date!==today)return;raw=next;const old=signature();s=restore(next);if(old!==signature()){clearDrag();sel=null;draw()}}
 
-// Display and dead-end detection.
-function status(){const a=s.grid.map((v,i)=>v?i:-1).filter(i=>i>=0);if(a.length===1)return ['Solved! You reached '+target+'.','success'];const seen=new Set([a[0]]);for(const i of seen)near(i).forEach(j=>{if(s.grid[j])seen.add(j)});if(seen.size<a.length)return ['A tile is cut off. Undo to reconnect it.','warning'];if(!a.some(i=>near(i).some(j=>can(i,j))))return ['No matching neighbors left. Try Undo.','warning'];return [a.length+' tiles left','normal']}
+// Board, remaining moves and result dialogs.
+function status(){
+  const a=s.grid.map((v,i)=>v?i:-1).filter(i=>i>=0),n=a.length-1,left=n+' merge'+(n===1?'':'s')+' remaining';
+  if(!n)return ['Solved!','success'];
+  const seen=new Set([a[0]]);for(const i of seen)near(i).forEach(j=>{if(s.grid[j])seen.add(j)});
+  if(seen.size<a.length)return [left+' · Tile cut off. Try Undo.','warning'];
+  if(!a.some(i=>near(i).some(j=>can(i,j))))return [left+' · No matches. Try Undo.','warning'];
+  return [left,'normal'];
+}
 function stats(){const t=s.totals,v=clock(s.ms),k=streak(),perfect=s.done&&!s.undos&&!s.resets;
-  for(const [id,val] of Object.entries({time:v,undos:s.undos,resets:s.resets,streak:k,stime:v,sundo:s.undos,sreset:s.resets,sstreak:k,'solved-total':t.solved,'perfect-total':t.perfect,'current-streak':k,'longest-streak':t.longest,'avg-time':t.solved?clock(t.totalMs/t.solved):'--','best-time':t.bestMs===null?'--':clock(t.bestMs),final:target,stitle:perfect?'Perfect Boop!':'Solved!',result:perfect?'No undos. No restarts. Nicely done!':'You cleared today’s base '+base+' board.'}))$(id).textContent=val;
+  for(const [id,val] of Object.entries({stime:v,sundo:s.undos,sreset:s.resets,sstreak:k,'solved-total':t.solved,'perfect-total':t.perfect,'current-streak':k,'longest-streak':t.longest,'avg-time':t.solved?clock(t.totalMs/t.solved):'--','best-time':t.bestMs===null?'--':clock(t.bestMs),final:target,stitle:perfect?'Perfect Boop!':'Solved!',result:perfect?'No undos. No restarts. Nicely done!':'You cleared today’s base '+base+' board.'}))$(id).textContent=val;
 }
 function draw(focus=null){
   const old=board.contains(document.activeElement)?Number(document.activeElement.dataset.i):null;board.replaceChildren();
-  s.grid.forEach((v,i)=>{const b=document.createElement('button');b.className='c';b.dataset.i=i;b.disabled=!v||s.done;if(v){b.textContent=v;b.classList.add('l'+Math.round(Math.log2(v/base)));b.setAttribute('aria-label',v+', row '+(Math.floor(i/5)+1)+', column '+(i%5+1));b.setAttribute('aria-pressed',String(sel===i))}else b.setAttribute('aria-label','Empty');if(sel===i)b.classList.add('sel');else if(sel!==null&&can(sel,i))b.classList.add('ok');b.onclick=e=>{if(e.detail===0)tap(i,true)};board.appendChild(b)});
-  const [msg,kind]=status(),n=25-count(s.grid);$('msg').textContent=msg;$('msg').dataset.kind=kind;$('progress').value=n;$('progress-text').textContent=n+' of 24 merges';$('undo').disabled=$('reset').disabled=!s.hist.length||s.done;$('resultsbtn').hidden=!s.done;stats();
+  s.grid.forEach((v,i)=>{const b=document.createElement('button');b.type='button';b.className='c';b.dataset.i=i;b.disabled=!v||s.done;if(v){b.textContent=v;b.classList.add('l'+Math.round(Math.log2(v/base)));b.setAttribute('aria-label',v+', row '+(Math.floor(i/5)+1)+', column '+(i%5+1));b.setAttribute('aria-pressed',String(sel===i))}else b.setAttribute('aria-label','Empty');if(sel===i)b.classList.add('sel');else if(sel!==null&&can(sel,i))b.classList.add('ok');b.onclick=e=>{if(e.detail===0)tap(i,true)};board.appendChild(b)});
+  const [msg,kind]=status();$('message').textContent=msg;$('msg').dataset.kind=kind;$('undo').disabled=$('reset').disabled=!s.hist.length||s.done;$('resultsbtn').hidden=!s.done;stats();
   if(focus!==null||old!==null){const b=board.children[focus??old];(b&&!b.disabled?b:s.done?$('resultsbtn'):Array.from(board.children).find(x=>!x.disabled))?.focus({preventScroll:true})}
 }
 function countdown(){const d=new Date();d.setHours(24,0,0,0);const m=Math.max(0,Math.ceil((d-Date.now())/60000));$('next').textContent=Math.floor(m/60)+'h '+m%60+'m'}
 function showScore(){if(s.done){stats();countdown();if(!$('score').open)$('score').showModal()}}
 
-// Active-play clock and serialized cross-tab writes.
+// Active-play timer and cross-tab writes.
 function stopClock(){if(running!==null){pending+=Math.max(0,performance.now()-running);running=null}}
 function startClock(){if(running===null&&s.started&&!s.done&&!document.hidden&&document.hasFocus()&&!document.querySelector('dialog[open]'))running=performance.now()}
 function commit(action=()=>false){
@@ -181,7 +221,7 @@ function commit(action=()=>false){
 function merge(a,b,keyboard=false){if(s.done||!can(a,b))return false;s.hist.push(s.grid.slice());s.grid[b]*=2;s.grid[a]=0;sel=null;s.started=true;if(count(s.grid)===1){record(s);pending=0;gtag('event','puzzle_solved',{base,undos:s.undos,restarts:s.resets,perfect:!s.undos&&!s.resets})}draw(keyboard?b:null);if(s.done)showScore();return true}
 function tap(i,keyboard=false){const expected=signature();commit(()=>{if(s.done||!s.grid[i]||signature()!==expected)return false;const dirty=!s.started;s.started=true;if(sel!==null&&can(sel,i))return merge(sel,i,keyboard);sel=sel===i?null:i;draw(keyboard?i:null);return dirty})}
 
-// Drag and tap controls, including interrupted gestures.
+// Drag and tap controls.
 function cell(e){const c=document.elementFromPoint(e.clientX,e.clientY)?.closest('.c');return c&&board.contains(c)?Number(c.dataset.i):null}
 function clearDrag(){if(!drag)return;const {i,id}=drag;drag=null;const el=board.children[i];if(el){el.classList.remove('drag');el.style.transform=''}try{if(board.hasPointerCapture(id))board.releasePointerCapture(id)}catch{}}
 board.onpointerdown=e=>{if(!e.isPrimary||e.button!==0||drag)return;refresh();const i=cell(e);if(i===null||!s.grid[i]||s.done)return;drag={i,id:e.pointerId,x:e.clientX,y:e.clientY,moved:false};try{board.setPointerCapture(e.pointerId)}catch{}if(!s.started)commit(()=>{if(s.started||s.done)return false;s.started=true;return true})};
@@ -189,7 +229,7 @@ board.onpointermove=e=>{if(!drag||drag.id!==e.pointerId)return;const x=e.clientX
 board.onpointerup=e=>{if(!drag||drag.id!==e.pointerId)return;const {i,moved}=drag,b=cell(e),expected=signature();clearDrag();if(!moved&&b===i)return tap(i);commit(()=>{if(signature()!==expected||s.done)return false;if(b!==null&&can(i,b))return merge(i,b);sel=null;draw();return false})};
 board.onpointercancel=board.onlostpointercapture=e=>{if(drag?.id===e.pointerId){clearDrag();sel=null;draw()}};
 
-// Buttons and dialogs. Instructions are never opened automatically.
+// Buttons and dialogs. Help is always opened manually.
 function openDialog(id){stopClock();$(id).showModal();commit()}
 $('helpbtn').onclick=()=>openDialog('help');$('statsbtn').onclick=()=>openDialog('lifetime');$('resultsbtn').onclick=()=>{refresh();showScore()};$('contactlink').onclick=e=>{e.preventDefault();openDialog('contact')};
 for(const [id,dialog] of Object.entries({hclose:'help',hgo:'help',close:'score',statsclose:'lifetime',statsdone:'lifetime','cancel-reset':'confirm',cclose:'contact'}))$(id).onclick=()=>$(dialog).close();
@@ -201,7 +241,7 @@ $('confirm-reset').onclick=()=>{$('confirm').close();commit(()=>{if(!s.hist.leng
 // Native sharing with clipboard fallback.
 const flashes=new WeakMap();
 $('share').onclick=$('share2').onclick=async e=>{refresh();const b=e.currentTarget,n=25-count(s.grid),perfect=!s.undos&&!s.resets,head='Rootboop '+today+' (base '+base+')';
-  const text=head+'\n'+(s.done?`${perfect?'🏆 Perfect Boop!':'🟦 Solved!'}\n⏱️ Time: ${clock(s.ms)}\n↩️ Undos: ${s.undos}\n🔄 Restarts: ${s.resets}\n🔥 Streak: ${streak()}`:n?n+' of 24 merges so far. Can you finish it?':'Can you solve today’s Rootboop?')+'\nhttps://rootboop.com/';gtag('event','share');
+  const text=head+'\n'+(s.done?`${perfect?'🏆 Perfect Boop!':'🟦 Solved!'}\n⏱️ Time: ${clock(s.ms)}\n↩️ Undos: ${s.undos}\n🔄 Restarts: ${s.resets}\n🔥 Streak: ${streak()}`:n?(24-n)+' merges remaining. Can you finish it?':'Can you solve today’s Rootboop?')+'\nhttps://rootboop.com/';gtag('event','share');
   if(navigator.share){try{await navigator.share({text});return}catch(err){if(err.name==='AbortError')return}}
   try{await navigator.clipboard.writeText(text);clearTimeout(flashes.get(b));b.querySelector('span').textContent='Copied!';b.classList.add('feedback');flashes.set(b,setTimeout(()=>{b.querySelector('span').textContent='Share';b.classList.remove('feedback')},1800))}catch{prompt('Copy your result:',text)}
 };
@@ -209,7 +249,7 @@ $('share').onclick=$('share2').onclick=async e=>{refresh();const b=e.currentTarg
 // Startup and browser lifecycle.
 window.addEventListener('storage',e=>{if(e.key===KEY||e.key===null){refresh();if(s.done||!s.started){stopClock();pending=0}else startClock();stats()}});
 for(const e of ['focus','blur','pagehide'])window.addEventListener(e,()=>commit());document.addEventListener('visibilitychange',()=>commit());
-$('base').textContent=base;$('target').textContent=target;$('date').textContent=new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'});
+$('base').textContent=base;$('target').textContent=target;$('date').textContent=new Date().toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'});
 draw();countdown();if(s.done)showScore();commit(()=>true);setInterval(()=>commit(),1000);
 </script>
 </body>

@@ -21,22 +21,23 @@ if(GA_ID){const a=document.createElement('script');a.async=true;a.src='https://w
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&display=swap" rel="stylesheet">
 <style>
 /* Theme and layout */
-:root{color-scheme:light;--bg:#eef3f8;--ink:#14233b;--soft:#52637d;--hole:#d7e0ea;--btn:#fff;--line:#d5e0ec;--blue:#1f5fae;--accent:#1f5fae;--hover:#dcebf9;--ring:#e8590c;--good:#147d59;--goodbg:#dff3e9;--warn:#a54b16;--warnbg:#fff0db;--danger:#bd443b;--shadow:0 2px 5px #14233b14;padding-top:env(safe-area-inset-top,0px)}
+:root{color-scheme:light;--bg:#eef3f8;--ink:#14233b;--soft:#52637d;--hole:#d7e0ea;--btn:#fff;--line:#d5e0ec;--blue:#1f5fae;--accent:#1f5fae;--hover:#dcebf9;--ring:#e8590c;--good:#147d59;--goodbg:#dff3e9;--warn:#a54b16;--warnbg:#fff0db;--danger:#bd443b;--shadow:0 2px 5px #14233b14}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#101a2b;--ink:#eaf1fb;--soft:#a5b5cd;--hole:#1c2a42;--btn:#223352;--line:#344763;--blue:#2969b4;--accent:#8fc5ff;--hover:#30496d;--ring:#ffb066;--good:#8de2bc;--goodbg:#173d35;--warn:#ffc58d;--warnbg:#49301f;--shadow:0 2px 5px #0003}}
 :root[data-theme="dark"]{color-scheme:dark;--bg:#101a2b;--ink:#eaf1fb;--soft:#a5b5cd;--hole:#1c2a42;--btn:#223352;--line:#344763;--blue:#2969b4;--accent:#8fc5ff;--hover:#30496d;--ring:#ffb066;--good:#8de2bc;--goodbg:#173d35;--warn:#ffc58d;--warnbg:#49301f;--shadow:0 2px 5px #0003}
 *{box-sizing:border-box}[hidden]{display:none!important}
-body{margin:0;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:500 1rem "Bricolage Grotesque",system-ui,sans-serif}
-main{width:min(94vw,480px);width:min(94vw,480px,max(290px,calc(100svh - 335px)));margin:0 auto;padding:16px 0 10px;container-type:inline-size}
-h1{margin:0;font-size:clamp(1.55rem,6vw,2.15rem);font-weight:800;letter-spacing:-.045em}
+body{margin:0;min-height:100vh;min-height:100svh;padding-top:env(safe-area-inset-top,0px);display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:500 1rem "Bricolage Grotesque",system-ui,sans-serif}
+main{width:min(94vw,480px);width:min(94vw,480px,max(290px,calc(100svh - 315px)));margin:0 auto;padding:16px 0 10px;container-type:inline-size}
+h1{margin:0;font-size:2rem;font-size:clamp(1.7rem,7.2cqw,2.2rem);font-weight:800;letter-spacing:0;line-height:1.15}
 h2{font-size:1.6rem;margin:8px 0}p{margin:6px 0;color:var(--soft);line-height:1.4}a{color:inherit}
 
-/* Header */
-header{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}
-.title{display:flex;align-items:center;gap:7px}.subtitle{font-size:.85rem;margin:4px 0}#date{font-size:.75rem;margin:3px 0}
-.base-card{display:flex;align-items:center;padding:9px 10px;background:var(--btn);border:1px solid var(--line);border-radius:14px;text-align:center;box-shadow:var(--shadow);flex-shrink:0}
-.base-card>div{padding:0 9px}.base-card>div+div{border-left:1px solid var(--line)}
-.base-card b{display:block;font-size:clamp(1.5rem,4.8vw,1.95rem);font-weight:800;line-height:1.1;letter-spacing:-.035em}
-.base-card span{display:block;font-size:.68rem;color:var(--soft);white-space:nowrap;margin-top:4px}
+/* Header: final tile gets its own card on narrow screens. */
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
+.brand{flex:1;min-width:0}.title{display:flex;align-items:center;gap:9px}.subtitle{font-size:.85rem;margin:4px 0}
+.date-line{display:flex;flex-wrap:wrap;gap:0 6px;font-size:.76rem;margin:3px 0}.mobile-base{display:none;white-space:nowrap}.mobile-base b{color:var(--ink)}
+.base-card{display:flex;align-items:center;padding:10px 8px;background:var(--btn);border:1px solid var(--line);border-radius:14px;text-align:center;box-shadow:var(--shadow);flex-shrink:0}
+.base-card>div{padding:0 12px}.base-card>div+div{border-left:1px solid var(--line)}
+.base-card b{display:block;font-size:1.9rem;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}
+.base-card span{display:block;font-size:.72rem;color:var(--soft);white-space:nowrap;margin-top:4px}
 #target{color:var(--accent)}.instructions{font-size:.92rem;margin:0;line-height:1.4}
 
 /* Game board */
@@ -47,7 +48,7 @@ header{display:flex;justify-content:space-between;align-items:center;gap:8px;mar
 .drag{position:relative;z-index:2;pointer-events:none;transition:none;box-shadow:0 12px 22px #14233b40}
 #msg{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px;min-height:34px;padding:6px;margin:3px 0 9px;border-radius:10px;text-align:center;color:var(--soft);font-size:.85rem}
 #msg[data-kind="warning"]{background:var(--warnbg);color:var(--warn)}#msg[data-kind="success"]{background:var(--goodbg);color:var(--good);font-weight:800}
-#resultsbtn{border:0;background:none;color:var(--good);font:800 .85rem inherit;font-family:inherit;text-decoration:underline;padding:4px;cursor:pointer}
+#resultsbtn{border:0;background:none;color:var(--good);font-family:inherit;font-size:.85rem;font-weight:800;text-decoration:underline;padding:4px;cursor:pointer}
 
 /* Buttons */
 button,summary,a{touch-action:manipulation;-webkit-tap-highlight-color:transparent}button{font-family:inherit;cursor:pointer}
@@ -58,7 +59,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var
 .go{width:100%;min-height:48px;margin-top:12px}.primary,.go{background:var(--blue);color:#fff;border-color:transparent}.danger{background:var(--danger);color:#fff;border-color:transparent}
 .action:disabled{opacity:.43;cursor:not-allowed;box-shadow:none}
 .action svg,.go svg{width:19px;height:19px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-#helpbtn,.x{display:grid;place-items:center;width:26px;height:26px;padding:0;border:2px solid var(--soft);border-radius:50%;background:transparent;color:var(--ink);font-weight:800;transition:background .15s,transform .12s}
+#helpbtn,.x{display:grid;place-items:center;flex-shrink:0;width:26px;height:26px;padding:0;border:2px solid var(--soft);border-radius:50%;background:transparent;color:var(--ink);font-weight:800;transition:background .15s,transform .12s}
 #helpbtn{position:relative}#helpbtn::after{content:"";position:absolute;inset:-9px}.x{position:absolute;top:12px;right:12px;width:36px;height:36px;border:0;background:var(--hole);font:500 1.5rem system-ui,sans-serif}
 @media(hover:hover){.action:not(:disabled):hover,.x:hover,#helpbtn:hover{background:var(--hover);color:var(--ink)}.primary:not(:disabled):hover,.go:hover{background:#194f94;color:#fff}.danger:not(:disabled):hover{background:#a9332a;color:#fff}#reset:not(:disabled):hover{background:var(--warnbg);color:var(--warn)}.action:not(:disabled):hover,.go:hover{transform:translateY(-2px);box-shadow:0 5px 10px #14233b20}.c:not(:disabled):not(.drag):hover{filter:brightness(1.045)}.bmc:hover{background:#ffea70}footer a:hover,summary:hover{color:var(--accent)}}
 .action:not(:disabled):active,.go:active,.x:active,#helpbtn:active,.bmc:active{transform:scale(.95);box-shadow:none}
@@ -66,8 +67,8 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var
 
 /* Stats and dialogs */
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:14px 0}
-.stats div{padding:11px 3px;border-radius:12px;background:var(--btn);text-align:center;color:var(--soft);font-size:.72rem}
-.stats b{display:block;color:var(--ink);font-size:1.35rem;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+.stats div{padding:11px 3px;border-radius:12px;background:var(--btn);text-align:center;color:var(--soft);font-size:.72rem;overflow-wrap:anywhere}
+.stats b{display:block;color:var(--ink);font-size:1.35rem;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
 .lifetime{grid-template-columns:repeat(2,minmax(0,1fr))}.lifetime div{padding:15px 6px;border:1px solid var(--line)}.lifetime b{font-size:1.85rem}
 .note{font-size:.78rem}#storage-note{color:var(--warn);text-align:center}
 dialog{width:min(92vw,410px);max-height:85vh;max-height:85dvh;overflow:auto;border:1px solid var(--line);border-radius:20px;padding:24px;background:var(--bg);color:var(--ink);text-align:center;box-shadow:0 20px 70px #0003}
@@ -78,25 +79,27 @@ dialog textarea{min-height:100px;resize:vertical}
 .demo b{display:grid;place-items:center;width:56px;height:56px;border-radius:12px;color:#14233b}
 ol{padding-left:20px}li{margin-bottom:9px}details{border-top:1px solid var(--line);padding:11px 0}summary{cursor:pointer;font-weight:800}
 #final{display:grid;place-items:center;width:96px;height:96px;margin:4px auto 12px;border-radius:22px;background:#1f5fae;color:#fff;font-size:2rem;font-weight:800;box-shadow:0 7px 20px #1f5fae38}
-#score h2{font-size:2rem;letter-spacing:-.04em}.next{padding:10px;margin-top:12px;background:var(--btn);border-radius:12px;font-size:.85rem}
+#score h2{font-size:2rem;letter-spacing:-.02em}.next{padding:10px;margin-top:12px;background:var(--btn);border-radius:12px;font-size:.85rem}
 
-/* Support button and footer */
+/* Support and footer */
 .bmc{display:block;text-align:center;margin:13px 0 0;padding:12px;border-radius:12px;background:#ffdd00;color:#14233b;font-weight:800;text-decoration:none;transition:background .15s,transform .12s}
 footer{margin-top:auto;padding:10px 8px calc(10px + env(safe-area-inset-bottom,0px));background:var(--btn);border-top:1px solid var(--line);color:var(--soft);text-align:center;font-size:.73rem}
 footer a{font-weight:800;text-decoration:none}
 
 /* Responsive layout */
-@container(min-width:440px){.actions .action{flex-direction:row;gap:6px;font-size:.86rem;min-height:46px}}
+@container(min-width:460px){.actions .action{flex-direction:row;gap:6px;font-size:.84rem;min-height:46px}}
+@container(max-width:419px){.base-item{display:none}.mobile-base{display:inline}.base-card>div+div{border-left:0}.base-card>div{padding:0 8px}}
+@media(max-width:460px){.base-item{display:none}.mobile-base{display:inline}.base-card>div+div{border-left:0}.base-card>div{padding:0 8px}}
 @media(max-width:600px){main{padding:12px 0 8px}header{margin-bottom:9px}.bmc{margin-top:10px;padding:11px}}
-@media(max-width:360px){#board{gap:6px}.base-card{padding:8px 5px}.base-card>div{padding:0 6px}.base-card span{font-size:.63rem}.actions{gap:5px}.actions .action{font-size:.72rem}.stats{gap:5px}.stats b{font-size:1.15rem}.stats div{font-size:.66rem}}
+@media(max-width:360px){#board{gap:6px}.actions{gap:5px}.actions .action{font-size:.72rem}.stats{gap:5px}.stats b{font-size:1.15rem}.stats div{font-size:.66rem}dialog{padding:20px 16px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
 <main>
 <header>
-<div><div class="title"><h1>Rootboop</h1><button id="helpbtn" aria-label="How to play">?</button></div><p class="subtitle">Daily number puzzle</p><p id="date"></p></div>
-<div class="base-card"><div><b id="base"></b><span>Today's base</span></div><div><b id="target"></b><span>Final tile</span></div></div>
+<div class="brand"><div class="title"><h1>Rootboop</h1><button id="helpbtn" aria-label="How to play">?</button></div><p class="subtitle">Daily number puzzle</p><p class="date-line"><span id="date"></span><span class="mobile-base">· Base <b id="base-small"></b></span></p></div>
+<div class="base-card"><div class="base-item"><b id="base"></b><span>Today's base</span></div><div><b id="target"></b><span>Final tile</span></div></div>
 </header>
 <p class="instructions">Merge matching neighbors (up, down, left or right). Finish with one tile.</p>
 <div id="board" role="group" aria-label="Game board"></div>
@@ -131,8 +134,8 @@ footer a{font-weight:800;text-decoration:none}
 
 <!-- Player statistics -->
 <dialog id="lifetime" aria-labelledby="ltitle"><button class="x" id="statsclose" aria-label="Close">×</button><h2 id="ltitle">My stats</h2><p>Every little boop counts.</p>
-<div class="stats lifetime"><div><b id="solved-total"></b>Recorded solves</div><div><b id="perfect-total"></b>Perfect Boops</div><div><b id="current-streak"></b>Current streak</div><div><b id="longest-streak"></b>Longest known streak</div><div><b id="avg-time"></b>Average time</div><div><b id="best-time"></b>Best time</div></div>
-<p class="note">Stats are saved in this browser. Recorded solves include games completed since expanded statistics were introduced.</p><button class="go" id="statsdone" autofocus>Done</button></dialog>
+<div class="stats lifetime"><div><b id="solved-total"></b>Puzzles solved</div><div><b id="perfect-total"></b>Perfect Boops</div><div><b id="current-streak"></b>Current streak</div><div><b id="longest-streak"></b>Longest streak</div><div><b id="avg-time"></b>Average time</div><div><b id="best-time"></b>Best time</div></div>
+<p class="note">Stats are saved in this browser.</p><button class="go" id="statsdone" autofocus>Done</button></dialog>
 
 <!-- Restart and contact -->
 <dialog id="confirm" aria-labelledby="ctitle"><h2 id="ctitle">Start over?</h2><p>Your board will reset, but your time and undos will be kept. A restart will be recorded.</p><div class="row"><button class="action" id="cancel-reset" autofocus>Keep playing</button><button class="action danger" id="confirm-reset">Start over</button></div></dialog>
@@ -230,7 +233,7 @@ board.onpointerup=e=>{if(!drag||drag.id!==e.pointerId)return;const {i,moved}=dra
 board.onpointercancel=board.onlostpointercapture=e=>{if(drag?.id===e.pointerId){clearDrag();sel=null;draw()}};
 
 // Buttons and dialogs. Help is always opened manually.
-function openDialog(id){stopClock();$(id).showModal();commit()}
+function openDialog(id){stopClock();if(!$(id).open)$(id).showModal();commit()}
 $('helpbtn').onclick=()=>openDialog('help');$('statsbtn').onclick=()=>openDialog('lifetime');$('resultsbtn').onclick=()=>{refresh();showScore()};$('contactlink').onclick=e=>{e.preventDefault();openDialog('contact')};
 for(const [id,dialog] of Object.entries({hclose:'help',hgo:'help',close:'score',statsclose:'lifetime',statsdone:'lifetime','cancel-reset':'confirm',cclose:'contact'}))$(id).onclick=()=>$(dialog).close();
 for(const d of document.querySelectorAll('dialog')){d.addEventListener('close',()=>commit());d.addEventListener('click',e=>{if(e.target===d){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()}})}
@@ -241,7 +244,7 @@ $('confirm-reset').onclick=()=>{$('confirm').close();commit(()=>{if(!s.hist.leng
 // Native sharing with clipboard fallback.
 const flashes=new WeakMap();
 $('share').onclick=$('share2').onclick=async e=>{refresh();const b=e.currentTarget,n=25-count(s.grid),perfect=!s.undos&&!s.resets,head='Rootboop '+today+' (base '+base+')';
-  const text=head+'\n'+(s.done?`${perfect?'🏆 Perfect Boop!':'🟦 Solved!'}\n⏱️ Time: ${clock(s.ms)}\n↩️ Undos: ${s.undos}\n🔄 Restarts: ${s.resets}\n🔥 Streak: ${streak()}`:n?(24-n)+' merges remaining. Can you finish it?':'Can you solve today’s Rootboop?')+'\nhttps://rootboop.com/';gtag('event','share');
+  const text=head+'\n'+(s.done?`${perfect?'🏆 Perfect Boop!':'🟦 Solved!'}\n⏱️ Time: ${clock(s.ms)}\n↩️ Undos: ${s.undos}\n🔄 Restarts: ${s.resets}\n🔥 Streak: ${streak()}`:n?(24-n)+' merge'+(24-n===1?'':'s')+' remaining. Can you finish it?':'Can you solve today’s Rootboop?')+'\nhttps://rootboop.com/';gtag('event','share');
   if(navigator.share){try{await navigator.share({text});return}catch(err){if(err.name==='AbortError')return}}
   try{await navigator.clipboard.writeText(text);clearTimeout(flashes.get(b));b.querySelector('span').textContent='Copied!';b.classList.add('feedback');flashes.set(b,setTimeout(()=>{b.querySelector('span').textContent='Share';b.classList.remove('feedback')},1800))}catch{prompt('Copy your result:',text)}
 };
@@ -249,7 +252,7 @@ $('share').onclick=$('share2').onclick=async e=>{refresh();const b=e.currentTarg
 // Startup and browser lifecycle.
 window.addEventListener('storage',e=>{if(e.key===KEY||e.key===null){refresh();if(s.done||!s.started){stopClock();pending=0}else startClock();stats()}});
 for(const e of ['focus','blur','pagehide'])window.addEventListener(e,()=>commit());document.addEventListener('visibilitychange',()=>commit());
-$('base').textContent=base;$('target').textContent=target;$('date').textContent=new Date().toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'});
+$('base').textContent=$('base-small').textContent=base;$('target').textContent=target;$('date').textContent=new Date().toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'});
 draw();countdown();if(s.done)showScore();commit(()=>true);setInterval(()=>commit(),1000);
 </script>
 </body>

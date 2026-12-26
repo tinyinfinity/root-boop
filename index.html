@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rootboop: Free Daily Number Puzzle Game</title>
+<meta name="description" content="Boop matching numbers together in Rootboop, a free daily merge puzzle for phone, tablet and computer. A new math brain teaser every day. No download.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#14233b">
+<link rel="canonical" href="https://rootboop.com/">
+<link rel="icon" type="image/png" href="/favicon.png"><link rel="apple-touch-icon" href="/favicon.png">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Rootboop"><meta property="og:title" content="Rootboop: Free Daily Number Puzzle Game"><meta property="og:description" content="Boop matching numbers together in Rootboop, a free daily merge puzzle for phone, tablet and computer. A new math brain teaser every day. No download."><meta property="og:url" content="https://rootboop.com/">
+<meta property="og:image" content="https://rootboop.com/rootboop-share.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": ["VideoGame", "WebApplication"], "name": "Rootboop", "url": "https://rootboop.com/", "image": "https://rootboop.com/rootboop-share.png", "description": "Boop matching numbers together in Rootboop, a free daily merge puzzle for phone, tablet and computer. A new math brain teaser every day. No download.", "applicationCategory": "GameApplication", "operatingSystem": "Any", "genre": "Puzzle", "isAccessibleForFree": true}</script>
+<script>
+// Paste your Google Analytics ID here to turn tracking on.
+const GA_ID='';
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}
+if(GA_ID){const a=document.createElement('script');a.async=true;a.src='https://www.googletagmanager.com/gtag/js?id='+GA_ID;document.head.appendChild(a);gtag('js',new Date());gtag('config',GA_ID)}
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#eef3f8;--ink:#14233b;--soft:#52637d;--hole:#d7e0ea;--btn:#fff;--ring:#e8590c;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#101a2b;--ink:#eaf1fb;--soft:#a5b5cd;--hole:#1c2a42;--btn:#223352;--ring:#ffb066}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#101a2b;--ink:#eaf1fb;--soft:#a5b5cd;--hole:#1c2a42;--btn:#223352;--ring:#ffb066}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Bricolage Grotesque",system-ui,sans-serif;font-weight:500}
+main{width:min(94vw,480px,calc(100vh - 380px));min-width:min(94vw,300px);margin:0 auto;padding:16px 0}
+header{display:flex;justify-content:space-between;align-items:end;gap:12px}
+h1{margin:0;font-size:2rem;font-weight:800;letter-spacing:-.03em}
+p{margin:6px 0;color:var(--soft)}
+#base{font-size:3rem;font-weight:800;line-height:1;color:var(--ink)}
+#board{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:14px 0;touch-action:none;user-select:none;-webkit-user-select:none}
+.c{aspect-ratio:1;border:0;border-radius:18%;font:800 clamp(1.1rem,6vw,1.8rem) "Bricolage Grotesque",system-ui,sans-serif;background:var(--hole);color:#14233b;padding:0;cursor:grab;transition:transform .1s}
+.l0{background:#cdeee3}.l1{background:#9fdccf}.l2{background:#77c3e0}.l3{background:#f7d46b}.l4{background:#f7a35c}.l5{background:#e8667a}.l6{background:#6b4fd8;color:#fff}
+.sel{outline:4px solid var(--ring);outline-offset:1px;transform:scale(.94)}
+.ok{box-shadow:inset 0 0 0 3px #14233b}
+button:focus-visible{outline:3px solid var(--ring)}
+.row{display:flex;gap:8px}
+.row button{flex:1;padding:12px 4px;border:0;border-radius:10px;background:var(--btn);color:var(--ink);font:800 1rem "Bricolage Grotesque",system-ui,sans-serif;cursor:pointer}
+#msg{min-height:3em;color:var(--ink);text-align:center}
+.drag{position:relative;z-index:2;pointer-events:none;transition:none}
+@media(prefers-reduced-motion:reduce){.c{transition:none}}
+body{padding-bottom:90px}
+a{color:inherit}
+h2{font-size:1.15rem;margin:22px 0 4px}
+.bmc{display:block;text-align:center;margin:14px 0;padding:12px;border-radius:10px;background:#ffdd00;color:#14233b;font-weight:800;text-decoration:none}
+dialog{width:min(92vw,380px);border:0;border-radius:16px;padding:20px;background:var(--bg);color:var(--ink);text-align:center}
+dialog::backdrop{background:rgba(0,0,0,.6)}
+dialog input,dialog textarea{width:100%;margin-bottom:10px;padding:10px;font:inherit;border-radius:8px;border:1px solid var(--soft)}
+dialog .row{margin-top:8px}
+footer{position:fixed;left:0;right:0;bottom:0;padding:10px 10px calc(10px + env(safe-area-inset-bottom,0px));background:var(--btn);text-align:center;font-size:.85rem}
+#helpbtn{width:32px;height:32px;border-radius:50%;border:2px solid var(--ink);background:none;color:var(--ink);font:800 1rem system-ui,sans-serif;vertical-align:middle;cursor:pointer}
+dialog p{text-align:left}
+dialog{max-height:85vh}
+#helpbtn{width:40px;height:40px;border:0;background:var(--ink);color:var(--bg);font-size:1.25rem;margin-left:6px}
+#help{text-align:left;padding:24px}
+.x{position:absolute;top:10px;right:10px;width:40px;height:40px;border:0;border-radius:50%;background:var(--hole);color:var(--ink);font-size:1.5rem;cursor:pointer}
+.demo{display:flex;justify-content:center;align-items:center;gap:12px;margin:16px 0;font-size:1.4rem}
+.demo b{display:grid;place-items:center;width:56px;height:56px;border-radius:12px;color:#14233b}
+ol{padding-left:20px}li{margin-bottom:8px}
+details{border-top:1px solid var(--hole);padding:10px 0}summary{cursor:pointer;font-weight:800}
+.go{width:100%;padding:14px;border:0;border-radius:10px;background:var(--ink);color:var(--bg);font:800 1rem system-ui,sans-serif;cursor:pointer}
+#score{padding:28px 22px 14px}
+#score h2{font-size:1.8rem;margin:10px 0 0}#score p{text-align:center}
+#final{width:96px;height:96px;margin:0 auto;display:grid;place-items:center;border-radius:20px;background:#6b4fd8;color:#fff;font-size:2rem;font-weight:800}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0;font-size:.8rem;color:var(--soft)}
+.stats div{background:var(--btn);border-radius:12px;padding:10px 2px}
+.stats b{display:block;font-size:1.5rem;color:var(--ink)}
+h1{display:flex;align-items:center;gap:8px}
+#helpbtn{position:relative;width:26px;height:26px;margin:0;padding:0;border:2px solid var(--ink);border-radius:50%;background:none;color:var(--ink);font-size:.95rem;line-height:1}
+#helpbtn::after{content:"";position:absolute;inset:-11px}
+.title{display:flex;align-items:center;gap:8px}
+#board{container-type:inline-size;-webkit-touch-callout:none}
+.c{font-size:min(1.8rem,6.5cqw)}
+button,summary,a{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+</style>
+</head>
+<body>
+<main>
+<header><div><div class="title"><h1>Rootboop</h1><button id="helpbtn" aria-label="How to play">?</button></div><p>Daily number puzzle</p><p id="date"></p></div><div style="text-align:right"><div id="base"></div><p>today’s base</p></div></header>
+<p>Combine matching neighbors (up, down, left or right) to double them. Get down to one tile.</p>
+<div id="board"></div>
+<div id="msg" role="status"></div>
+<div class="row"><button id="undo">Undo</button><button id="reset">Start over</button><button id="share">Share</button></div>
+<p id="stats" style="text-align:center"></p>
+<a class="bmc" href="https://www.buymeacoffee.com/tinyinfinity" target="_blank" rel="noopener">Buy Me a Coffee</a>
+</main>
+<footer>© 2027 Rootboop. All rights reserved. | <a href="#" id="contactlink">Contact me</a></footer>
+<dialog id="help" aria-labelledby="htitle">
+<button class="x" id="hclose" aria-label="Close">×</button>
+<h2 id="htitle">How to play</h2>
+<div class="demo" aria-label="6 and 6 make 12"><b class="l1">6</b>+<b class="l1">6</b>→<b class="l2">12</b></div>
+<ol><li><strong>Match</strong> two equal numbers that touch up, down, left or right.</li>
+<li><strong>Drag</strong> one onto the other, or tap one and then the other. They add together.</li>
+<li><strong>Finish</strong> with one tile. Tiles can’t move into empty spaces.</li></ol>
+<details><summary>What is the daily base?</summary><p>A number from 2 to 9 that changes daily. Every tile is that base doubled some number of times.</p></details>
+<details><summary>Can every puzzle be solved?</summary><p>Yes, every starting board has a solution. A wrong merge can strand a tile, so use Undo.</p></details>
+<button class="go" id="hgo" autofocus>Let’s play</button></dialog>
+<dialog id="score" aria-labelledby="stitle">
+<button class="x" id="close" aria-label="Close">×</button>
+<div id="final"></div>
+<h2 id="stitle">Solved!</h2>
+<p id="result"></p>
+<div class="stats"><div><b id="stime"></b>time</div><div><b id="sundo"></b>undos</div><div><b id="sstreak"></b>day streak</div></div>
+<button class="go" id="share2" autofocus>Share</button>
+<p>Next puzzle in <strong id="next"></strong></p>
+<a class="bmc" href="https://www.buymeacoffee.com/tinyinfinity" target="_blank" rel="noopener">☕ Buy Me a Coffee</a></dialog>
+<dialog id="contact"><h2>Contact me</h2>
+<form action="https://formspree.io/f/xovjgvvq" method="POST">
+<input type="hidden" name="_subject" value="Rootboop message">
+<input name="name" placeholder="Name" aria-label="Name" required>
+<input type="email" name="_replyto" placeholder="Email" aria-label="Email" required>
+<textarea name="message" placeholder="Message" aria-label="Message" maxlength="500" required></textarea>
+<div class="row"><button type="submit">Send</button><button type="button" id="cclose">Close</button></div>
+</form></dialog>
+<script>
+const $=id=>document.getElementById(id);
+const key=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const today=key(new Date());
+function rng(s){let h=2166136261;for(const ch of s){h^=ch.charCodeAt(0);h=Math.imul(h,16777619)}return()=>{h=h+0x6D2B79F5|0;let t=Math.imul(h^h>>>15,1|h);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const R=rng('rootboop-'+today),base=2+Math.floor(R()*8);
+const near=i=>[i>4?i-5:-1,i<20?i+5:-1,i%5?i-1:-1,i%5<4?i+1:-1].filter(n=>n>=0);
+// Build backwards: split one big tile until the board is full, so every puzzle is solvable.
+function make(){
+  for(let t=0;;t++){
+    const g=Array(25).fill(0);g[Math.floor(R()*25)]=t<3000?64:128;
+    for(let n=1;n<25;n++){
+      const opts=[];let sum=0;
+      g.forEach((v,i)=>{if(v>1)near(i).forEach(j=>{if(!g[j]){const w=v/(1+near(j).filter(k=>!g[k]).length)**2;opts.push([i,j,w]);sum+=w}})});
+      if(!opts.length)break;
+      let r=R()*sum,o=opts.find(x=>(r-=x[2])<=0)||opts[opts.length-1];
+      g[o[0]]/=2;g[o[1]]=g[o[0]];
+    }
+    if(g.every(v=>v)&&g.includes(1))return g.map(v=>v*base);
+  }
+}
+const start=make();
+let store={};try{store=JSON.parse(localStorage.getItem('rootboop'))||{}}catch(e){}
+let s=store.date===today?store:{date:today,grid:start.slice(),hist:[],undos:0,secs:0,done:false,streak:store.streak||0,last:store.last||''};
+let sel=null,from=null,pid,origin;
+const save=()=>{try{localStorage.setItem('rootboop',JSON.stringify(s))}catch(e){}};
+const count=()=>s.grid.filter(v=>v).length;
+const can=(a,b)=>a!==b&&s.grid[a]&&s.grid[a]===s.grid[b]&&near(a).includes(b);
+function status(){
+  const filled=s.grid.map((v,i)=>v?i:-1).filter(i=>i>=0);
+  if(filled.length===1)return'Solved. You reached '+s.grid[filled[0]]+'. Come back tomorrow for a new base.';
+  const seen=new Set([filled[0]]);
+  for(const i of seen)near(i).forEach(j=>{if(s.grid[j])seen.add(j)});
+  if(seen.size<filled.length)return'A tile is cut off. Undo to reconnect it.';
+  if(!filled.some(a=>near(a).some(b=>can(a,b))))return'No matching neighbors left. Undo to try another order.';
+  return filled.length+' tiles left';
+}
+const clock=()=>Math.floor(s.secs/60)+':'+String(s.secs%60).padStart(2,'0');
+function stats(){const y=new Date();y.setDate(y.getDate()-1);const live=s.last===today||s.last===key(y);$('stats').textContent='Time '+clock()+', undos '+s.undos+', streak '+(live?s.streak:0)}
+function draw(){
+  $('board').innerHTML='';
+  s.grid.forEach((v,i)=>{
+    const b=document.createElement('button');b.className='c';b.dataset.i=i;
+    if(v){b.textContent=v;b.classList.add('l'+Math.min(6,Math.round(Math.log2(v/base))))}
+    else{b.disabled=true;b.setAttribute('aria-label','empty')}
+    if(sel===i)b.classList.add('sel');else if(sel!==null&&can(sel,i))b.classList.add('ok');
+    b.onclick=e=>{if(e.detail===0){s.started=true;tap(i);const c=$('board').children[i];(c.disabled?$('undo'):c).focus()}};
+    $('board').appendChild(b);
+  });
+  $('msg').textContent=status();stats();
+}
+function merge(a,b){
+  s.hist.push(s.grid.slice());s.grid[b]*=2;s.grid[a]=0;sel=null;
+  if(count()===1&&!s.done){const y=new Date();y.setDate(y.getDate()-1);s.streak=s.last===key(y)?s.streak+1:1;s.last=today;s.done=true}
+  save();draw();if(count()===1){gtag('event','puzzle_solved',{base});showScore()}
+}
+function tap(i){if(sel!==null&&can(sel,i))return merge(sel,i);sel=sel===i||!s.grid[i]?null:i;draw()}
+function countdown(){const n=new Date();n.setHours(24,0,0,0);const m=Math.ceil((n-Date.now())/60000);$('next').textContent=Math.floor(m/60)+'h '+m%60+'m'}
+function showScore(){$('final').textContent=s.grid.find(v=>v);$('result').textContent='You cleared today’s base '+base+' board.';$('stime').textContent=clock();$('sundo').textContent=s.undos;$('sstreak').textContent=s.streak;countdown();$('score').showModal()}
+$('helpbtn').onclick=()=>$('help').showModal();
+$('hclose').onclick=$('hgo').onclick=()=>$('help').close();
+for(const d of document.querySelectorAll('dialog'))d.addEventListener('click',e=>{if(e.target===d){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()}});
+$('close').onclick=()=>$('score').close();
+$('contactlink').onclick=e=>{e.preventDefault();$('contact').showModal()};
+$('cclose').onclick=()=>$('contact').close();
+const cell=e=>{const el=document.elementFromPoint(e.clientX,e.clientY);const c=el&&el.closest('.c');return c?+c.dataset.i:null};
+$('board').onpointerdown=e=>{const i=cell(e);if(i===null||!s.grid[i]||!e.isPrimary||e.button)return;s.started=true;from=i;pid=e.pointerId;origin=[e.clientX,e.clientY];$('board').setPointerCapture(e.pointerId)};
+$('board').onpointermove=e=>{if(from===null||e.pointerId!==pid)return;const el=$('board').children[from],x=e.clientX-origin[0],y=e.clientY-origin[1];if(Math.hypot(x,y)>8){el.classList.add('drag');el.style.transform=`translate(${x}px,${y}px)`}};
+$('board').onpointerup=e=>{if(from===null||e.pointerId!==pid)return;const a=from,b=cell(e);from=null;if(b===a)return tap(a);if(b!==null&&can(a,b))return merge(a,b);sel=null;draw()};
+$('board').onpointercancel=()=>{from=null;draw()};
+$('undo').onclick=()=>{if(!s.hist.length||count()===1)return;s.grid=s.hist.pop();s.undos++;sel=null;save();draw()};
+$('reset').onclick=()=>{if(!s.hist.length||count()===1)return;s.grid=start.slice();s.hist=[];s.undos++;sel=null;save();draw()};
+$('share').onclick=$('share2').onclick=async e=>{
+  const b=e.currentTarget,m=25-count(),head='Rootboop '+today+' (base '+base+'): ';
+  const t=(s.done?head+'solved in '+clock()+' with '+s.undos+(s.undos===1?' undo':' undos'):m?head+m+' of 24 merges so far. Can you finish it?':'Can you solve today’s Rootboop? The base is '+base+'.')+' https://rootboop.com/';
+  const flash=m=>{b.textContent=m;setTimeout(()=>b.textContent='Share',2000)};
+  gtag('event','share');
+  if(navigator.share){try{return await navigator.share({text:t})}catch(err){if(err.name==='AbortError')return}}
+  try{await navigator.clipboard.writeText(t);flash('Copied!')}catch(err){prompt('Copy your result:',t)}
+};
+$('base').textContent=base;
+$('date').textContent=new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'});
+draw();
+if(s.done)showScore();
+else{try{if(!localStorage.getItem('rootboop-seen')){localStorage.setItem('rootboop-seen','1');$('help').showModal()}}catch(e){}}
+setInterval(()=>{countdown();if(key(new Date())!==today)return location.reload();if(!document.hidden&&!s.done&&(s.started||s.hist.length)){s.secs++;save();stats()}},1000);
+</script>
+</body>
+</html>

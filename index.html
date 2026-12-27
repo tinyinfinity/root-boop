@@ -6,7 +6,8 @@
 <title>Rootboop: Free Daily Number Puzzle Game</title>
 <meta name="description" content="Boop matching numbers together in Rootboop, a free daily merge puzzle for phone, tablet and computer. A new math brain teaser every day. No download.">
 <meta name="robots" content="index, follow, max-image-preview:large">
-<meta name="theme-color" content="#14233b">
+<meta name="theme-color" content="#eef3f8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101a2b" media="(prefers-color-scheme: dark)">
 <link rel="canonical" href="https://rootboop.com/">
 <link rel="icon" type="image/png" href="/favicon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Rootboop"><meta property="og:title" content="Rootboop: Free Daily Number Puzzle Game"><meta property="og:description" content="Boop matching numbers together in Rootboop, a free daily merge puzzle for phone, tablet and computer. A new math brain teaser every day. No download."><meta property="og:url" content="https://rootboop.com/"><meta property="og:image" content="https://rootboop.com/rootboop-share.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
@@ -20,95 +21,104 @@ if(GA_ID){const a=document.createElement('script');a.async=true;a.src='https://w
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&display=swap" rel="stylesheet">
 <style>
-/* Theme and layout */
-:root{color-scheme:light;--bg:#eef3f8;--ink:#14233b;--soft:#52637d;--hole:#d7e0ea;--btn:#fff;--line:#d5e0ec;--blue:#1f5fae;--accent:#1f5fae;--hover:#dcebf9;--ring:#e8590c;--good:#147d59;--goodbg:#dff3e9;--warn:#a54b16;--warnbg:#fff0db;--danger:#bd443b;--shadow:0 2px 5px #14233b14}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#101a2b;--ink:#eaf1fb;--soft:#a5b5cd;--hole:#1c2a42;--btn:#223352;--line:#344763;--blue:#2969b4;--accent:#8fc5ff;--hover:#30496d;--ring:#ffb066;--good:#8de2bc;--goodbg:#173d35;--warn:#ffc58d;--warnbg:#49301f;--shadow:0 2px 5px #0003}}
-:root[data-theme="dark"]{color-scheme:dark;--bg:#101a2b;--ink:#eaf1fb;--soft:#a5b5cd;--hole:#1c2a42;--btn:#223352;--line:#344763;--blue:#2969b4;--accent:#8fc5ff;--hover:#30496d;--ring:#ffb066;--good:#8de2bc;--goodbg:#173d35;--warn:#ffc58d;--warnbg:#49301f;--shadow:0 2px 5px #0003}
+/* Rootboop: bright tiles, clean board, responsive controls. */
+:root{
+  color-scheme:light;--bg:#eef3f8;--ink:#14233b;--soft:#52647b;--hole:#d7e0ea;--btn:#fff;--line:#d5e0eb;
+  --blue:#1f5fae;--blue-hover:#2f5585;--blue-press:#0b63ce;--accent:#1f5fae;--hover:#e5eff9;--ring:#b94b08;--good:#146747;--goodbg:#dff3e9;
+  --warn:#85400e;--warnbg:#fff0da;--danger:#ab3834;--shadow:0 2px 4px #14233b0d;--tile-ink:#14233b;
+  --free-bg:#ffffff;--free-ink:#24551f;--free-border:#2f9e6e;--multiply-bg:#ffffff;--multiply-ink:#8c2742;--multiply-border:#e8667a;
+  --add-bg:#ffffff;--add-ink:#1a4f91;--add-border:#2491d0;--block-bg:#43516a;--block-stripe:#53627a;
+}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#101a2b;--ink:#edf4ff;--soft:#aebfd5;--hole:#1c2a42;--btn:#223352;--line:#344a65;--blue:#1f5fae;--blue-hover:#2f5585;--blue-press:#0b63ce;--accent:#9fd0ff;--hover:#314963;--ring:#ffb675;--good:#a2e9c9;--goodbg:#193b33;--warn:#ffd3a1;--warnbg:#48321f;--danger:#a83d3b;--shadow:0 2px 5px #0003;--free-bg:#ffffff;--multiply-bg:#ffffff;--add-bg:#ffffff;--block-bg:#43516a;--block-stripe:#53627a}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#101a2b;--ink:#edf4ff;--soft:#aebfd5;--hole:#1c2a42;--btn:#223352;--line:#344a65;--blue:#1f5fae;--blue-hover:#2f5585;--blue-press:#0b63ce;--accent:#9fd0ff;--hover:#314963;--ring:#ffb675;--good:#a2e9c9;--goodbg:#193b33;--warn:#ffd3a1;--warnbg:#48321f;--danger:#a83d3b;--shadow:0 2px 5px #0003;--free-bg:#ffffff;--multiply-bg:#ffffff;--add-bg:#ffffff;--block-bg:#43516a;--block-stripe:#53627a}
 *{box-sizing:border-box}[hidden]{display:none!important}
-body{margin:0;min-height:100vh;min-height:100svh;padding-top:env(safe-area-inset-top,0px);display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:500 1rem "Bricolage Grotesque",system-ui,sans-serif}
-main{width:min(94vw,480px);width:min(94vw,480px,max(290px,calc(100svh - 315px)));margin:0 auto;padding:16px 0 10px;container-type:inline-size}
-h1{margin:0;font-size:2rem;font-size:clamp(1.7rem,7.2cqw,2.2rem);font-weight:800;letter-spacing:0;line-height:1.15}
-h2{font-size:1.6rem;margin:8px 0}p{margin:6px 0;color:var(--soft);line-height:1.4}a{color:inherit}
-
-/* Header: final tile gets its own card on narrow screens. */
+body{margin:0;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:500 1rem/1.4 "Bricolage Grotesque",system-ui,sans-serif;padding-top:env(safe-area-inset-top,0px)}
+main{width:calc(100% - 32px);width:calc(100% - max(16px,env(safe-area-inset-left,0px)) - max(16px,env(safe-area-inset-right,0px)));max-width:520px;margin:0 auto;padding:clamp(14px,2.6vh,30px) 0 16px;container-type:inline-size}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(1.7rem,7.6cqw,2.5rem);font-weight:800;letter-spacing:.015em;line-height:1.15}h2{font-size:1.55rem;font-weight:800;letter-spacing:-.035em;line-height:1.2}p{color:var(--soft);line-height:1.4}a{color:inherit}
+/* Header, goal and daily information */
 header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
-.brand{flex:1;min-width:0}.title{display:flex;align-items:center;gap:9px}.subtitle{font-size:.85rem;margin:4px 0}
-.date-line{display:flex;flex-wrap:wrap;gap:0 6px;font-size:.76rem;margin:3px 0}.mobile-base{display:none;white-space:nowrap}.mobile-base b{color:var(--ink)}
-.base-card{display:flex;align-items:center;padding:10px 8px;background:var(--btn);border:1px solid var(--line);border-radius:14px;text-align:center;box-shadow:var(--shadow);flex-shrink:0}
-.base-card>div{padding:0 12px}.base-card>div+div{border-left:1px solid var(--line)}
-.base-card b{display:block;font-size:1.9rem;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}
-.base-card span{display:block;font-size:.72rem;color:var(--soft);white-space:nowrap;margin-top:4px}
-#target{color:var(--accent)}.instructions{font-size:.92rem;margin:0;line-height:1.4}
-
-/* Game board */
-#board{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:12px 0 5px;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;container-type:inline-size}
-.c{aspect-ratio:1;min-width:0;border:0;border-radius:18%;padding:0;background:var(--hole);color:#14233b;font:800 clamp(1rem,5vw,1.8rem) "Bricolage Grotesque",system-ui,sans-serif;font-size:clamp(1rem,6.5cqw,1.8rem);cursor:grab;touch-action:none;transition:transform .12s,filter .12s,box-shadow .12s}
-.l0{background:#cdeee3}.l1{background:#9fdccf}.l2{background:#77c3e0}.l3{background:#f7d46b}.l4{background:#f7a35c}.l5{background:#e8667a}.l6{background:#1f5fae;color:#fff}.l7{background:#123c72;color:#fff}
-.c:disabled{cursor:default}.sel{outline:4px solid var(--ring);outline-offset:1px;transform:scale(.94)}.ok{box-shadow:inset 0 0 0 3px #14233b,inset 0 0 0 5px #ffffffa6}
-.drag{position:relative;z-index:2;pointer-events:none;transition:none;box-shadow:0 12px 22px #14233b40}
-#msg{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px;min-height:34px;padding:6px;margin:3px 0 9px;border-radius:10px;text-align:center;color:var(--soft);font-size:.85rem}
-#msg[data-kind="warning"]{background:var(--warnbg);color:var(--warn)}#msg[data-kind="success"]{background:var(--goodbg);color:var(--good);font-weight:800}
-#resultsbtn{border:0;background:none;color:var(--good);font-family:inherit;font-size:.85rem;font-weight:800;text-decoration:underline;padding:4px;cursor:pointer}
-
-/* Buttons */
-button,summary,a{touch-action:manipulation;-webkit-tap-highlight-color:transparent}button{font-family:inherit;cursor:pointer}
-button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--ring);outline-offset:3px}
-.row{display:flex;gap:8px}.actions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
-.action,.go{display:flex;align-items:center;justify-content:center;gap:6px;padding:12px 7px;border:1px solid var(--line);border-radius:12px;background:var(--btn);color:var(--ink);font:800 .92rem "Bricolage Grotesque",system-ui,sans-serif;box-shadow:var(--shadow);transition:background .15s,color .15s,transform .12s,box-shadow .15s}
-.action{flex:1;min-width:0;min-height:46px}.actions .action{flex-direction:column;gap:4px;padding:8px 3px;font-size:.78rem;white-space:nowrap;min-height:53px}
-.go{width:100%;min-height:48px;margin-top:12px}.primary,.go{background:var(--blue);color:#fff;border-color:transparent}.danger{background:var(--danger);color:#fff;border-color:transparent}
-.action:disabled{opacity:.43;cursor:not-allowed;box-shadow:none}
-.action svg,.go svg{width:19px;height:19px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-#helpbtn,.x{display:grid;place-items:center;flex-shrink:0;width:26px;height:26px;padding:0;border:2px solid var(--soft);border-radius:50%;background:transparent;color:var(--ink);font-weight:800;transition:background .15s,transform .12s}
-#helpbtn{position:relative}#helpbtn::after{content:"";position:absolute;inset:-9px}.x{position:absolute;top:12px;right:12px;width:36px;height:36px;border:0;background:var(--hole);font:500 1.5rem system-ui,sans-serif}
-@media(hover:hover){.action:not(:disabled):hover,.x:hover,#helpbtn:hover{background:var(--hover);color:var(--ink)}.primary:not(:disabled):hover,.go:hover{background:#194f94;color:#fff}.danger:not(:disabled):hover{background:#a9332a;color:#fff}#reset:not(:disabled):hover{background:var(--warnbg);color:var(--warn)}.action:not(:disabled):hover,.go:hover{transform:translateY(-2px);box-shadow:0 5px 10px #14233b20}.c:not(:disabled):not(.drag):hover{filter:brightness(1.045)}.bmc:hover{background:#ffea70}footer a:hover,summary:hover{color:var(--accent)}}
-.action:not(:disabled):active,.go:active,.x:active,#helpbtn:active,.bmc:active{transform:scale(.95);box-shadow:none}
-.action:not(:disabled):active,.x:active,#helpbtn:active{background:var(--hover)}.primary:not(:disabled):active,.go:active{background:#123c72;color:#fff}.danger:not(:disabled):active{background:#902d25;color:#fff}.action.feedback:not(:disabled),.go.feedback{background:var(--goodbg);color:var(--good)}
-
-/* Stats and dialogs */
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:14px 0}
-.stats div{padding:11px 3px;border-radius:12px;background:var(--btn);text-align:center;color:var(--soft);font-size:.72rem;overflow-wrap:anywhere}
-.stats b{display:block;color:var(--ink);font-size:1.35rem;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
-.lifetime{grid-template-columns:repeat(2,minmax(0,1fr))}.lifetime div{padding:15px 6px;border:1px solid var(--line)}.lifetime b{font-size:1.85rem}
-.note{font-size:.78rem}#storage-note{color:var(--warn);text-align:center}
-dialog{width:min(92vw,410px);max-height:85vh;max-height:85dvh;overflow:auto;border:1px solid var(--line);border-radius:20px;padding:24px;background:var(--bg);color:var(--ink);text-align:center;box-shadow:0 20px 70px #0003}
-dialog::backdrop{background:#0a1423a6;backdrop-filter:blur(3px)}dialog .row{margin-top:14px}
-dialog input,dialog textarea{width:100%;padding:12px;margin-bottom:10px;border:1px solid var(--line);border-radius:10px;background:var(--btn);color:var(--ink);font:inherit;font-size:16px}
-dialog textarea{min-height:100px;resize:vertical}
-#help{text-align:left}#help h2{padding-right:30px}.demo{display:flex;justify-content:center;align-items:center;gap:12px;margin:18px 0;font-size:1.4rem}
-.demo b{display:grid;place-items:center;width:56px;height:56px;border-radius:12px;color:#14233b}
-ol{padding-left:20px}li{margin-bottom:9px}details{border-top:1px solid var(--line);padding:11px 0}summary{cursor:pointer;font-weight:800}
-#final{display:grid;place-items:center;width:96px;height:96px;margin:4px auto 12px;border-radius:22px;background:#1f5fae;color:#fff;font-size:2rem;font-weight:800;box-shadow:0 7px 20px #1f5fae38}
-#score h2{font-size:2rem;letter-spacing:-.02em}.next{padding:10px;margin-top:12px;background:var(--btn);border-radius:12px;font-size:.85rem}
-
-/* Support and footer */
-.bmc{display:block;text-align:center;margin:13px 0 0;padding:12px;border-radius:12px;background:#ffdd00;color:#14233b;font-weight:800;text-decoration:none;transition:background .15s,transform .12s}
-footer{margin-top:auto;padding:10px 8px calc(10px + env(safe-area-inset-bottom,0px));background:var(--btn);border-top:1px solid var(--line);color:var(--soft);text-align:center;font-size:.73rem}
-footer a{font-weight:800;text-decoration:none}
-
-/* Responsive layout */
-@container(min-width:460px){.actions .action{flex-direction:row;gap:6px;font-size:.84rem;min-height:46px}}
-@container(max-width:419px){.base-item{display:none}.mobile-base{display:inline}.base-card>div+div{border-left:0}.base-card>div{padding:0 8px}}
-@media(max-width:460px){.base-item{display:none}.mobile-base{display:inline}.base-card>div+div{border-left:0}.base-card>div{padding:0 8px}}
-@media(max-width:600px){main{padding:12px 0 8px}header{margin-bottom:9px}.bmc{margin-top:10px;padding:11px}}
-@media(max-width:360px){#board{gap:6px}.actions{gap:5px}.actions .action{font-size:.72rem}.stats{gap:5px}.stats b{font-size:1.15rem}.stats div{font-size:.66rem}dialog{padding:20px 16px}}
+.brand{flex:1;min-width:0}.title{display:flex;align-items:center;gap:5px}.subtitle{font-size:.84rem;margin-top:3px;line-height:1.35}.subtitle strong{color:var(--ink);font-weight:800}.date-line{display:flex;flex-wrap:wrap;gap:0 6px;font-size:.76rem;margin-top:4px}.mobile-base{display:none;white-space:nowrap}.mobile-base b{color:var(--ink)}
+.base-card{display:flex;align-items:stretch;gap:0;flex-shrink:0;padding:9px 3px;background:var(--btn);border:1px solid var(--line);border-radius:17px;text-align:center;box-shadow:var(--shadow)}
+.base-card>div{padding:3px 12px;display:flex;flex-direction:column;justify-content:center;min-width:0}.base-card>div+div{border-left:1px solid var(--line)}
+.base-card b{display:block;font-size:clamp(1.5rem,6.8cqw,2.1rem);font-weight:800;line-height:1.08;font-variant-numeric:tabular-nums;letter-spacing:-.04em}.base-card span{display:block;font-size:.7rem;color:var(--soft);white-space:nowrap;margin-top:4px}#target{color:var(--accent)}.instructions{font-size:.9rem;margin:0 0 12px;line-height:1.4}
+/* Frameless board; individual tiles retain their shape and interaction feedback. */
+#board{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(5px,1.65cqw,9px);padding:0;background:transparent;border:0;border-radius:0;margin:0 0 12px;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;container-type:inline-size}
+.c{display:grid;place-items:center;aspect-ratio:1;min-width:0;min-height:0;border:0;border-radius:18%;padding:0;background:var(--hole);color:var(--tile-ink);font:800 1.5rem/1 "Bricolage Grotesque",system-ui,sans-serif;font-size:clamp(.95rem,7.0cqw,2.2rem);font-variant-numeric:tabular-nums;letter-spacing:-.025em;cursor:grab;touch-action:none;transition:transform .12s,filter .12s,box-shadow .12s;box-shadow:inset 0 1px 2px #14233b08}
+.l0{background:#cdeee3;color:#14233b}.l1{background:#9fdccf;color:#14233b}.l2{background:#77c3e0;color:#14233b}.l3{background:#f7d46b;color:#14233b}.l4{background:#f7a35c;color:#14233b}.l5{background:#e8667a;color:#14233b}.l6{background:#1f5fae;color:#fff}.l7{background:#143f73;color:#fff}
+.c:not(:disabled),.c.block,.c:is(.l0,.l1,.l2,.l3,.l4,.l5,.l6,.l7){box-shadow:inset 0 -2px 0 #14233b18,0 1px 2px #14233b12}.c:disabled{cursor:default;opacity:1}.c.long-number{font-size:clamp(.76rem,5.35cqw,1.65rem);letter-spacing:-.06em}
+.c.special{font-size:clamp(1rem,7cqw,2.05rem);letter-spacing:-.04em}.c.freebie{background:var(--free-bg);border:1px solid var(--free-border);color:var(--free-ink);font-size:clamp(.66rem,3.35cqw,1rem);letter-spacing:.015em}.c.multiply{background:var(--multiply-bg);color:var(--multiply-ink);border:1px solid var(--multiply-border)}.c.add{background:var(--add-bg);color:var(--add-ink);border:1px solid var(--add-border)}.c.block{background:repeating-linear-gradient(135deg,var(--block-bg) 0 10px,var(--block-stripe) 10px 20px);color:#fff;cursor:not-allowed;border:1px solid #14233b55;font-size:clamp(.8rem,4.5cqw,1.4rem)}.c.block:disabled{cursor:not-allowed}
+/* A selected tile and its possible neighbors are marked only while interacting. */
+#board .sel{outline:3px solid var(--ring);outline-offset:1px;transform:scale(.94);z-index:1}#board .ok,#board .drop-ready{box-shadow:inset 0 0 0 3px #14233b, inset 0 0 0 5px #ffffffb3}#board .risk{outline:3px dashed var(--ring);outline-offset:0;box-shadow:inset 0 0 0 2px #fff9}#board .drop-hover{transform:scale(.94);filter:brightness(1.08)}
+#board .drag{position:relative;z-index:3;pointer-events:none;transition:none;box-shadow:0 12px 24px #14233b50}
+/* No persistent counter: only actionable feedback and the results link. */
+#msg{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:5px;padding:9px 12px;margin:0 0 12px;border-radius:12px;text-align:center;color:var(--soft);font-size:.85rem;line-height:1.35}
+#msg[data-kind="idle"]{position:absolute;width:1px;height:1px;padding:0;margin:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#msg[data-kind="warning"]{background:var(--warnbg);color:var(--warn)}#msg[data-kind="success"]{background:var(--goodbg);color:var(--good);font-weight:800}#resultsbtn{border:0;background:none;color:var(--good);font-family:inherit;font-size:.85rem;font-weight:800;line-height:1.3;text-decoration:underline;padding:8px;min-height:36px;cursor:pointer}
+/* Controls and touch targets */
+button,summary,a{touch-action:manipulation;-webkit-tap-highlight-color:transparent}button{font-family:inherit;cursor:pointer}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--ring);outline-offset:2px}#board .c:focus-visible{outline:3px solid var(--ring);outline-offset:1px;z-index:2}
+.row{display:flex;gap:9px}.actions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.action,.go{display:flex;align-items:center;justify-content:center;gap:7px;padding:12px 8px;border:1px solid var(--line);border-radius:13px;background:var(--btn);color:var(--ink);font:800 .92rem/1.2 "Bricolage Grotesque",system-ui,sans-serif;box-shadow:var(--shadow);transition:background .15s,color .15s,transform .12s,box-shadow .15s}.action{flex:1;min-width:0;min-height:48px}.actions .action{flex-direction:column;gap:5px;padding:9px 3px;font-size:.76rem;white-space:nowrap;min-height:58px}.go{width:100%;min-height:48px;margin-top:14px}.primary,.go{background:var(--blue);color:#fff;border-color:transparent;box-shadow:inset 0 -2px 0 #00000000,0 3px 7px #14233b00}.danger{background:var(--danger);color:#fff;border-color:transparent}.action:disabled{opacity:.48;cursor:not-allowed;box-shadow:none}
+.action svg,.go svg{width:21px;height:21px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#helpbtn,.x{display:grid;place-items:center;flex-shrink:0;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:transparent;color:var(--ink);font-weight:800;transition:background .15s,transform .12s}#helpbtn span{display:grid;place-items:center;width:25px;height:25px;border:1.5px solid var(--soft);border-radius:50%;font-size:.9rem;line-height:1}.x{position:absolute;top:9px;right:9px;background:var(--hole);font:500 1.65rem/1 system-ui,sans-serif}
+@media(hover:hover) and (pointer:fine){.action:not(:disabled):hover,.x:hover,#helpbtn:hover{background:var(--hover);color:var(--ink)}.primary:not(:disabled):hover,.go:hover{background:var(--blue-hover);color:#fff}.danger:not(:disabled):hover{background:#96302d;color:#fff}#reset:not(:disabled):hover{background:var(--warnbg);color:var(--warn)}.action:not(:disabled):hover,.go:hover{transform:translateY(-1px);box-shadow:0 4px 10px #14233b20}#board .c:not(:disabled):not(.drag):hover{filter:brightness(1.045)}.bmc:hover{background:#ffe85b;border-color:#e5bd00;transform:translateY(-2px);box-shadow:inset 0 -2px 0 #8b680026,0 5px 12px #8b68002b}footer a:hover{color:var(--accent)}}
+.action:not(:disabled):active,.go:active,.x:active,#helpbtn:active,.bmc:active{transform:scale(.97);box-shadow:none}.action:not(:disabled):active,.x:active,#helpbtn:active{background:var(--hover)}.primary:not(:disabled):active,.go:active{background:var(--blue-press);color:#fff}.danger:not(:disabled):active{background:#8b2b28;color:#fff}.action.feedback:not(:disabled),.go.feedback{background:var(--goodbg);color:var(--good)}
+/* Dialogs and statistics */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:16px 0}.stats div{padding:12px 3px;border-radius:12px;background:var(--btn);border:1px solid var(--line);text-align:center;color:var(--soft);font-size:.72rem;overflow-wrap:anywhere}.stats b{display:block;color:var(--ink);font-size:1.3rem;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.035em;line-height:1.2;margin-bottom:3px}.lifetime{grid-template-columns:repeat(2,minmax(0,1fr))}.lifetime div{padding:16px 6px}.lifetime b{font-size:1.8rem}.note{font-size:.78rem}#storage-note{color:var(--warn);text-align:center;margin-top:10px}
+dialog{width:min(calc(100% - 28px),430px);max-height:calc(100vh - 28px);max-height:calc(100dvh - 28px);overflow:auto;overscroll-behavior:contain;border:1px solid var(--line);border-radius:22px;padding:24px;background:var(--bg);color:var(--ink);text-align:center;box-shadow:0 20px 70px #0004}dialog::backdrop{background:#0a1423a8;backdrop-filter:blur(3px)}dialog h2{margin:0 34px 9px}dialog p{margin:6px 0}dialog .row{margin-top:16px}dialog input,dialog textarea{width:100%;padding:13px;margin-bottom:10px;border:1px solid var(--line);border-radius:11px;background:var(--btn);color:var(--ink);font:inherit;font-size:16px}dialog textarea{min-height:100px;resize:vertical}
+#help{text-align:left}#help h2{margin:0 32px 8px 0}.demo{display:flex;justify-content:center;align-items:center;gap:10px;margin:12px 0 16px;font-size:1.15rem;color:var(--soft)}.demo b{display:grid;place-items:center;width:48px;height:48px;border-radius:11px;box-shadow:inset 0 -2px 0 #14233b16;font-size:1.25rem}#help ol{margin:0 0 16px;padding-left:20px;font-size:.9rem;line-height:1.42}#help li{margin-bottom:6px}#help li:last-child{margin-bottom:0}.help-label{margin:0 0 8px;font-size:.95rem;font-weight:800}.tile-key{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 10px;margin:0 0 12px}.tile-key div{display:flex;align-items:center;gap:8px;font-size:.84rem;color:var(--soft);min-width:0;line-height:1.2}.tile-key .c{width:42px;min-width:42px;height:42px;flex:0 0 42px;aspect-ratio:1;border-radius:10px;font-size:1.05rem;line-height:1;letter-spacing:0;cursor:default}.tile-key .freebie{font-size:.65rem;letter-spacing:0;font-weight:800}.tile-key .block{font-size:.9rem;cursor:default}.help-note{font-size:.8rem;margin:5px 0;line-height:1.4}#help .go{margin-top:13px}
+#final{display:grid;place-items:center;width:104px;height:104px;margin:4px auto 14px;border-radius:23px;background:#1f5fae;color:#fff;font-size:2rem;font-weight:800;letter-spacing:-.045em;box-shadow:inset 0 -3px 0 #00000000,0 7px 20px #1f5fae35}#score h2{font-size:2rem;letter-spacing:-.04em}.next{padding:11px;margin-top:14px;background:var(--btn);border:1px solid var(--line);border-radius:12px;font-size:.85rem}
+/* Sunny support button, with mouse, keyboard and touch feedback. */
+.bmc{display:flex;align-items:center;justify-content:center;gap:6px;text-align:center;min-height:44px;margin:12px 0 0;padding:10px 12px;border:1px solid #e6bd00;border-radius:12px;background:#ffdd00;color:#14233b;font-weight:800;font-size:.9rem;text-decoration:none;box-shadow:inset 0 -2px 0 #8b680026,0 2px 6px #8b680020;transition:background .15s,border-color .15s,transform .12s,box-shadow .15s}.bmc:active{background:#efc400;border-color:#cda700;transform:scale(.97);box-shadow:inset 0 2px 3px #8b680026}.bmc:focus-visible{outline:3px solid var(--ring);outline-offset:3px}footer{margin-top:auto;padding:12px max(12px,env(safe-area-inset-right,0px)) calc(12px + env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px));color:var(--soft);text-align:center;font-size:.73rem;line-height:1.5}footer a{font-weight:800;text-decoration:none;display:inline-block;padding:5px 0}
+/* Compact phones, tablets, and landscape screens. */
+@container(min-width:470px){.actions .action{flex-direction:row;font-size:.85rem;min-height:54px}}
+@container(max-width:449px){.base-item{display:none!important}.mobile-base{display:inline}.base-card>div+div{border-left:0}.base-card>div{padding:3px 10px}}
+@media(max-width:360px){main{width:calc(100% - 20px);width:calc(100% - max(10px,env(safe-area-inset-left,0px)) - max(10px,env(safe-area-inset-right,0px)));padding-top:12px}header{gap:7px;margin-bottom:9px}.title{gap:0}.subtitle{font-size:.77rem}.instructions{font-size:.83rem;margin-bottom:9px}.actions{gap:5px}.actions .action{font-size:.69rem}.stats{gap:5px}.stats b{font-size:1.12rem}.stats div{font-size:.65rem}dialog{padding:21px 16px}.tile-key{column-gap:7px}.tile-key div{font-size:.78rem;gap:5px}}
+@media(min-width:600px) and (min-height:671px){main{padding-top:clamp(16px,2.6vh,32px);max-width:clamp(410px,calc(100svh - 255px),540px)}}
+@media(min-width:660px) and (max-height:670px) and (orientation:landscape){
+  main{max-width:900px;display:grid;grid-template-columns:minmax(260px, min(52%,calc(100svh - 44px))) minmax(0,1fr);column-gap:clamp(16px,4vw,34px);row-gap:10px;align-items:start;align-content:start;padding-top:12px}
+  #board{grid-column:1;grid-row:1 / span 6;margin:0;align-self:start}header{grid-column:2;grid-row:1;margin:0;flex-wrap:wrap;gap:10px}.brand{flex-basis:100%}h1{font-size:2.05rem}.base-card{width:100%;justify-content:space-around}.base-card>div{flex:1}.base-card b{font-size:1.8rem}.instructions{grid-column:2;grid-row:2;margin:0}.actions{grid-column:2;grid-row:3;grid-template-columns:repeat(2,minmax(0,1fr))}.actions .action{min-height:46px;flex-direction:row;font-size:.82rem;white-space:normal}.bmc{grid-column:2;grid-row:4;margin:0}#msg{grid-column:2;grid-row:5;margin:0}#storage-note{grid-column:2;grid-row:6;margin:0}
+}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+@media(forced-colors:active){#board .c{border:1px solid ButtonText}#board .sel,#board .risk{outline:3px solid Highlight}#board .ok,#board .drop-ready{border:3px solid Highlight}}
+
+/* Release polish: keep goal typography roomy, and preserve native zoom. */
+#target{letter-spacing:-.015em}#final{letter-spacing:-.025em;font-variant-numeric:tabular-nums}
+@media(max-width:360px){.base-card b{font-size:1.5rem}.base-card>div{padding-inline:8px}h1{font-size:1.7rem}.title{gap:0}#helpbtn{width:40px}}
+@media(hover:hover) and (pointer:fine){#board .c:not(:disabled):not(.drag):not(.sel):hover{filter:brightness(1.065)}}
+/* Flat, original look on the roomier layout */
+.action,.go,.bmc,.stats div,.next{border-color:transparent;box-shadow:none}
+.base-card{background:none;border-color:transparent;box-shadow:none}
+.c:not(:disabled),.c.block,.c:is(.l0,.l1,.l2,.l3,.l4,.l5,.l6,.l7){box-shadow:none}
+.c.freebie,.c.multiply,.c.add{border-width:3px}
+.action svg,.go svg{display:none}.actions .action{min-height:48px}
+.primary,.go{background:var(--ink);color:var(--bg)}
+@media(hover:hover) and (pointer:fine){.action:not(:disabled):hover,.x:hover,#helpbtn:hover,#reset:not(:disabled):hover{background:#cbe8f8;color:#14233b}.primary:not(:disabled):hover,.go:hover{background:#2f5585;color:#fff}}
+.action:not(:disabled):active,.x:active,#helpbtn:active,#reset:not(:disabled):active{background:#32aeea;color:#14233b}
+.primary:not(:disabled):active,.go:active{background:#0b63ce;color:#fff}
+/* Bright blue main buttons */
+.primary,.go{background:#1d72e8;color:#fff}
+@media(hover:hover) and (pointer:fine){.primary:not(:disabled):hover,.go:hover{background:#155cc4;color:#fff}}
+.primary:not(:disabled):active,.go:active{background:#0a469e;color:#fff}
+/* keep the instruction on one line at any width */
+main{container-type:inline-size}
+.oneline{display:block;white-space:nowrap;font-size:min(.95rem,3.55cqw)}
 </style>
 </head>
 <body>
 <main>
 <header>
-<div class="brand"><div class="title"><h1>Rootboop</h1><button id="helpbtn" aria-label="How to play">?</button></div><p class="subtitle">Daily number puzzle</p><p class="date-line"><span id="date"></span><span class="mobile-base">· Base <b id="base-small"></b></span></p></div>
-<div class="base-card"><div class="base-item"><b id="base"></b><span>Today's base</span></div><div><b id="target"></b><span>Final tile</span></div></div>
+<div class="brand"><div class="title"><h1>Rootboop</h1><button id="helpbtn" aria-label="How to play"><span aria-hidden="true">?</span></button></div><p class="subtitle">Difficulty: <strong id="difficulty"></strong></p><p class="date-line"><span id="date"></span><span class="mobile-base">· Base <b id="base-small"></b></span></p></div>
+<div class="base-card"><div class="base-item"><b id="base"></b><span>Today's base</span></div><div><b id="target"></b><span>Final number</span></div></div>
 </header>
-<p class="instructions">Merge matching neighbors (up, down, left or right). Finish with one tile.</p>
+<p class="instructions"><span class="oneline">Merge same-number neighbors to reach the final number.</span></p>
+<noscript><p class="note">Rootboop needs JavaScript enabled to play.</p></noscript>
 <div id="board" role="group" aria-label="Game board"></div>
-<div id="msg"><span id="message" role="status"></span><button id="resultsbtn" hidden>View results ›</button></div>
+<div id="msg" data-kind="idle"><span id="message" role="status" aria-live="polite" aria-atomic="true"></span><button id="resultsbtn" hidden>View results ›</button></div>
 <div class="actions">
 <button id="undo" class="action" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 14-5-5 5-5M4 9h10a6 6 0 0 1 0 12"/></svg>Undo</button>
 <button id="reset" class="action" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 1 2.5 6.3M3 4v8h8"/></svg>Start over</button>
 <button id="statsbtn" class="action"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19v-7M12 19V5M19 19V9M3 21h18"/></svg>My stats</button>
-<button id="share" class="action primary"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V3m-5 5 5-5 5 5M5 13v7h14v-7"/></svg><span aria-live="polite">Share</span></button>
+<button id="share" class="action"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V3m-5 5 5-5 5 5M5 13v7h14v-7"/></svg><span aria-live="polite">Share</span></button>
 </div>
 <p id="storage-note" class="note" hidden>Your browser is preventing saved progress. You can still play.</p>
 <a class="bmc" href="https://www.buymeacoffee.com/tinyinfinity" target="_blank" rel="noopener">☕ Buy Me a Coffee</a>
@@ -118,11 +128,11 @@ footer a{font-weight:800;text-decoration:none}
 <!-- How to play -->
 <dialog id="help" aria-labelledby="htitle"><button class="x" id="hclose" aria-label="Close">×</button><h2 id="htitle">How to play</h2>
 <div class="demo" aria-label="6 and 6 make 12"><b class="l1">6</b>+<b class="l1">6</b>→<b class="l2">12</b></div>
-<ol><li><strong>Match</strong> two equal numbers that touch up, down, left or right.</li><li><strong>Drag</strong> one onto the other, or tap one and then the other. They add together.</li><li><strong>Finish</strong> with one tile. Tiles can't move into empty spaces.</li></ol>
-<details><summary>What is the daily base?</summary><p>A number from 2 to 9. It never repeats on consecutive days. Every tile is that base doubled some number of times.</p></details>
-<details><summary>Can every puzzle be solved?</summary><p>Yes. A wrong merge can strand a tile, so use Undo.</p></details>
-<details><summary>What is a Perfect Boop?</summary><p>Finish without an undo or restart.</p></details>
-<details><summary>How does the timer work?</summary><p>It starts when you interact with the board and pauses when you leave the page or open a dialog. Restarting keeps your elapsed time.</p></details>
+<ol><li>Merge matching neighbors (not diagonally) by dragging or tapping.</li><li>Merge special tiles with adjacent numbers. No moves into empty spaces.</li><li>Use every number to make the final number. A leftover special tile is fine.</li></ol>
+<h3 class="help-label">Special tiles</h3>
+<div class="tile-key"><div><span class="c special freebie" aria-hidden="true">FREE</span><span>Keep number</span></div><div><span class="c special multiply" aria-hidden="true">×2</span><span>Double</span></div><div><span class="c special add" aria-hidden="true">+2</span><span>Add 2</span></div><div><span class="c special add" aria-hidden="true">+3</span><span>Add 3</span></div><div><span class="c block" aria-hidden="true">■</span><span>Fixed block</span></div></div>
+<p class="help-note">Only valid numbers can merge. Stuck? Try Undo.</p>
+<p class="help-note"><strong>Perfect Boop:</strong> Win without undoing or restarting.</p>
 <button class="go" id="hgo" autofocus>Let's play</button></dialog>
 
 <!-- Completion screen -->
@@ -142,8 +152,10 @@ footer a{font-weight:800;text-decoration:none}
 <dialog id="contact" aria-labelledby="contact-title"><h2 id="contact-title">Contact me</h2><form action="https://formspree.io/f/xovjgvvq" method="POST"><input type="hidden" name="_subject" value="Rootboop message"><input name="name" placeholder="Name" aria-label="Name" autocomplete="name" required><input type="email" name="_replyto" placeholder="Email" aria-label="Email" autocomplete="email" required><textarea name="message" placeholder="Message" aria-label="Message" maxlength="500" required></textarea><div class="row"><button class="action primary" type="submit">Send</button><button class="action" type="button" id="cclose">Close</button></div></form></dialog>
 
 <script>
-const $=id=>document.getElementById(id),board=$('board'),KEY='rootboop';
-document.addEventListener('contextmenu',e=>{if(!e.target.closest('input,textarea'))e.preventDefault()});
+const $=id=>document.getElementById(id),board=$('board'),KEY='rootboop-full-v7',PREVIOUS_KEY='rootboop-full-v6',OLD_KEY='rootboop-friendly-v5',WEEKLY_KEY='rootboop-weekly-v4',LEGACY_KEY='rootboop';
+// Right-click is off everywhere. Touch screens keep long-press paste in the contact form.
+document.addEventListener('contextmenu',e=>{if(!(matchMedia('(pointer:coarse)').matches&&e.target.closest('input,textarea')))e.preventDefault()});
+document.addEventListener('touchstart',()=>{},{passive:true});
 document.addEventListener('touchstart',()=>{},{passive:true});
 const key=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const today=key(new Date()),prev=new Date();prev.setDate(prev.getDate()-1);const yesterday=key(prev);
@@ -152,28 +164,155 @@ function rng(s){let h=2166136261;for(const ch of s){h^=ch.charCodeAt(0);h=Math.i
 // Daily base and solvable board generation.
 function baseBlock(n){const a=[2,3,4,5,6,7,8,9],r=rng('rootboop-base-v2-'+n);for(let i=7;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function dailyBase(date){const [y,m,d]=date.split('-').map(Number),day=Math.floor(Date.UTC(y,m-1,d)/86400000),n=Math.floor(day/8),a=baseBlock(n);if(a[0]===baseBlock(n-1)[7])[a[0],a[1]]=[a[1],a[0]];return a[day-n*8]}
-const R=rng('rootboop-'+today),legacyBase=2+Math.floor(R()*8),base=dailyBase(today);
+const base=dailyBase(today);
 const near=i=>[i>4?i-5:-1,i<20?i+5:-1,i%5?i-1:-1,i%5<4?i+1:-1].filter(n=>n>=0);
-function make(){
-  for(let t=0;t<6000;t++){
-    const g=Array(25).fill(0);g[Math.floor(R()*25)]=t<3000?64:128;
-    for(let n=1;n<25;n++){
-      const opts=[];let sum=0;
-      g.forEach((v,i)=>{if(v>1)near(i).forEach(j=>{if(!g[j]){const w=v/(1+near(j).filter(k=>!g[k]).length)**2;opts.push([i,j,w]);sum+=w}})});
-      if(!opts.length)break;
-      let r=R()*sum,o=opts.find(x=>(r-=x[2])<=0)||opts[opts.length-1];g[o[0]]/=2;g[o[1]]=g[o[0]];
-    }
-    if(g.every(Boolean)&&g.includes(1))return g.map(v=>v*base);
-  }
-  return [1,1,2,2,4,1,1,2,4,1,2,4,8,4,1,2,4,4,4,2,2,2,2,2,2].map(v=>v*base);
+const FREE='free',X2='x2',X3='x3',A2='+2',A3='+3',BLOCK='#';
+const SPECIAL=[FREE,X2,X3,A2,A3],numeric=v=>Number.isSafeInteger(v)&&v>0,active=v=>numeric(v)||SPECIAL.includes(v);
+const count=g=>g.filter(active).length;
+const power2=n=>Number.isInteger(n)&&n>=1&&Number.isInteger(Math.log2(n));
+function family(v,b,triple){return numeric(v)&&(power2(v/b)||(triple&&power2(v/(3*b))))}
+function rules(b,goal,triple){
+  const allowed=v=>family(v,b,triple)&&v<=goal;
+  return {allowed,result(a,c){
+    if(numeric(a)&&numeric(c))return a===c&&allowed(a)&&allowed(a*2)?a*2:0;
+    const n=numeric(a)?a:numeric(c)?c:0,m=numeric(a)?c:a;
+    if(!n||!allowed(n))return 0;
+    const v=m===FREE?n:m===X2?n*2:m===X3&&triple?n*3:m===A2&&b===2?n+2:m===A3&&b===3?n+3:0;
+    return allowed(v)?v:0;
+  }};
 }
-const start=make(),sum=g=>g.reduce((a,v)=>a+v,0),target=sum(start),count=g=>g.filter(Boolean).length;
+function move(g,a,c,rule){
+  if(!Number.isInteger(a)||!Number.isInteger(c)||a<0||a>=25||c<0||c>=25||!near(a).includes(c))return 0;
+  return rule.result(g[a],g[c]);
+}
+// Gameplay ends at the first occurrence of the target, in any cell.
+// Every number must be used. A special tile may be left over.
+function won(g,goal){return g.includes(goal)&&g.filter(numeric).length===1}
+// Can all the numbers still reach each other?
+function together(g){const all=occupied(g),first=g.findIndex(numeric);let seen=1<<first,front=seen;while(front){let next=0;while(front){const bit=front&-front;front^=bit;next|=MASK[31-Math.clz32(bit)]}front=next&all&~seen;seen|=front}return g.every((v,i)=>!numeric(v)||seen&(1<<i))}
+// A number whose neighbors are all bigger numbers can never merge again.
+function stuck(g){if(count(g)<2)return false;for(let i=0;i<25;i++){const v=g[i];if(numeric(v)&&near(i).every(j=>!active(g[j])||(numeric(g[j])&&g[j]>v)))return true}return false}
+function certify(g,solution,rule,goal){
+  if(won(g,goal))return false; // No daily board may start already solved.
+  const copy=g.slice(),blocks=g.map(v=>v===BLOCK);
+  for(const [a,c] of solution){
+    const v=move(copy,a,c,rule);if(!v)return false;copy[a]=0;copy[c]=v;
+    if(won(copy,goal))return copy.every((v,i)=>(v===BLOCK)===blocks[i]);
+  }
+  return false;
+}
+const LEVELS=['Easy','Easy','Easy','Medium','Medium','Tricky','Tricky'].map(name=>({name}));
+function weekday(day){const [y,m,d]=day.split('-').map(Number);return new Date(Date.UTC(y,m-1,d)).getUTCDay()}
+const randInt=(r,n)=>Math.floor(r()*n);
+function shuffled(a,r){for(let i=a.length-1;i>0;i--){const j=randInt(r,i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
+const ADJ=Array.from({length:25},(_,i)=>near(i));
+const MASK=ADJ.map(a=>a.reduce((n,i)=>n|(1<<i),0));
+function occupied(g){let m=0;for(let i=0;i<25;i++)if(active(g[i]))m|=1<<i;return m;}
+function joined(m){let seen=m&-m,front=seen;while(front){let next=0;while(front){const bit=front&-front;front^=bit;next|=MASK[31-Math.clz32(bit)]}front=next&m&~seen;seen|=front}return seen===m}
+// Bounded search. true = winnable, false = impossible, null = too big to be sure.
+function solutionState(g,rule,goal,limit=4000){
+  const copy=g.slice(),dead=new Set();let nodes=0;
+  function visit(){
+    if(won(copy,goal))return true;
+    if(!together(copy)||stuck(copy))return false;
+    if(++nodes>limit)return null;
+    const k=copy.join(',');if(dead.has(k))return false;
+    let unknown=false;
+    for(let a=0;a<25;a++)if(active(copy[a]))for(const c of ADJ[a]){
+      const v=rule.result(copy[a],copy[c]);if(!v)continue;
+      const x=copy[a],y=copy[c];copy[a]=0;copy[c]=v;
+      const result=visit();copy[a]=x;copy[c]=y;
+      if(result===true)return true;if(result===null)unknown=true;
+      if(nodes>limit)return null;
+    }
+    if(unknown)return null;dead.add(k);return false;
+  }
+  return visit();
+}
+// Boards are built backwards from the winning tile: each step undoes one legal merge,
+// so playing those steps in reverse always solves the board.
+// Boards are built by cutting the grid into two rectangles worth half each, again and again.
+// Clear each patch, then join the pair: every tile is used and the board is always solvable.
+// Per weekday (Sunday first): special tiles (never two of a kind) and fixed blocks.
+const PLAN=[[0,0],[1,0],[1,0],[1,0],[1,0],[2,0],[2,1]];
+function build(b,r,[specials,blocks]){
+  const goal=b*64,rule=rules(b,goal,false),g=Array(25).fill(0),solution=[],used=[];
+  let all=(1<<25)-1;
+  for(const i of shuffled([0,4,20,24],r).slice(0,blocks)){g[i]=BLOCK;all&=~(1<<i)}
+  const cells=m=>ADJ.map((_,i)=>i).filter(i=>m&(1<<i));
+  const split=(m,root,v)=>{
+    const list=cells(m),n=list.length;
+    if(n===1){g[list[0]]=v*b;return true}
+    const cuts=[];
+    for(const axis of [i=>i%5,i=>Math.floor(i/5)])for(let at=1;at<5;at++){
+      const low=list.filter(i=>axis(i)<at).reduce((a,i)=>a|(1<<i),0),high=m&~low;
+      if(!low||!high||!joined(low)||!joined(high)||cells(low).length>v/2||cells(high).length>v/2)continue;
+      for(const x of root===null?list:[root]){
+        const mine=low&(1<<x)?low:high,theirs=m&~mine;
+        for(const y of ADJ[x])if(theirs&(1<<y))cuts.push([mine,theirs,x,y,Math.abs(cells(mine).length-n/2)]);
+      }
+    }
+    if(!cuts.length)return false;
+    const best=Math.min(...cuts.map(c=>c[4])),pool=cuts.filter(c=>c[4]<=best+2.5);
+    const [mine,theirs,x,y]=pool[randInt(r,pool.length)];
+    if(!split(mine,x,v/2)||!split(theirs,y,v/2))return false;
+    solution.push([y,x]);return true;
+  };
+  if(!split(all,null,64))return null;
+  // swap a number for a special tile that does the same job in one merge
+  const types=shuffled([FREE,X2].concat(b===2?[A2]:b===3?[A3]:[]),r).slice(0,specials);
+  for(const t of types){
+    for(const [a,c] of shuffled(solution.slice(),r)){
+      const x=g[a],first=solution.findIndex(m=>m.includes(a)||m.includes(c));
+      if(!numeric(x)||x!==g[c]||used.includes(a)||used.includes(c)||solution[first][0]!==a||solution[first][1]!==c)continue;
+      if((t===A2||t===A3)&&x!==b)continue;
+      if(t===FREE){if(!rule.allowed(x*2))continue;g[c]=x*2}
+      g[a]=t;used.push(a,c);break;
+    }
+  }
+  const q={start:g,solution,target:goal,triple:false};
+  return g.filter(v=>SPECIAL.includes(v)).length===types.length&&g.includes(b)&&certify(g,solution,rule,goal)?q:null;
+}
+// Days counted from launch whose first board would repeat an earlier one, with the fix to use:
+// (number of boards to skip) * 8 + (which rotation or mirror image).
+const FIXES={36:1,38:1,71:1,78:8,80:1,86:1,88:1,92:9,93:1,99:8,113:34,120:8,138:1,141:24,143:1,148:8,163:2,166:1,169:1,172:1,185:3,186:9,192:8,194:2,198:1,205:1,212:2,213:8,226:2,228:1,232:8,236:1,240:3,253:8,261:1,267:48,269:4,275:2,281:24,288:17,292:4,295:18,296:4,302:10,309:8,317:1,323:40,324:1,330:1,337:8,338:8,339:14,344:9,346:2,351:1,353:1,354:1,355:2,358:72,367:1,372:9,379:1,380:5,383:9,386:2,388:8,393:6,397:4,400:40,407:13,411:5,414:40,415:2,418:9,421:57,422:1,423:4,431:2,435:40,442:19,443:2,445:2,446:32,449:16,452:8,456:32,457:8,458:6,459:8,460:3,463:1,470:35,471:4,477:60,479:33,484:57,485:8,488:9,491:96,498:120,505:72,508:4,509:1,512:41,514:4,519:33,522:8,526:21,528:8,533:66,534:1,537:8,540:74,547:73,549:1,551:16,554:4,556:8,562:3,564:1,568:168,569:2,570:8,575:56,576:1,582:76,583:14,584:8,589:45,590:4,591:8,592:8,596:8,597:24,598:3,603:8,607:8,610:72,612:1,614:9,617:8,620:18,621:16,624:96,625:3,626:2,631:15,632:16,635:9,638:56,639:9,645:136,652:74,656:8,659:57,661:40,662:4,666:34,668:7,673:5,680:9,681:16,687:120,688:8,692:1,694:156,697:16,698:16,701:77,702:8,703:16,704:4,708:24,711:16,712:3,715:80,719:1,722:128,723:16,726:8,729:120,730:8,731:8,732:6,733:1,736:64,737:42,740:1,743:102,744:8,746:8,750:216,753:16,754:2,757:321,761:8,764:256,765:17,767:3,768:8,771:104,772:8,774:16,778:146,779:2,780:9,781:19,785:476,792:208,794:16,795:1,796:8,799:49,801:1,802:8,806:210,810:1,813:146,814:16,816:16,817:4,820:64,821:16,827:51,829:24,831:64,834:104,841:520,842:9,843:8,845:8,848:1200,849:2,850:24,852:8,855:40,856:8,857:17,858:9,862:776,863:8,864:9,866:8,869:64,870:16,872:8,876:33,878:8,879:16,883:11,887:8,890:210,893:8,897:224,898:1,899:42,900:8,901:16,904:280,906:16,907:40,911:208,912:8,915:1,919:16,921:8,922:24,925:67,927:34,929:2,932:232,934:8,935:8,936:3,939:56,941:8,942:8,946:345,947:16,953:56,955:8,956:1,957:1,960:176,967:176,968:1,970:1,971:16,974:136,975:24,977:2,979:1,981:201,984:16,985:16,988:384,989:12,992:8,995:260,996:8};
+// Rotate or mirror a board. Neighbors stay neighbors, so it is still solvable.
+function turn(q,t){
+  const to=i=>{let y=Math.floor(i/5),x=i%5;if(t&1)x=4-x;if(t&2)y=4-y;if(t&4)[x,y]=[y,x];return y*5+x};
+  const start=Array(25).fill(0);q.start.forEach((v,i)=>start[to(i)]=v);
+  return {...q,start,solution:q.solution.map(m=>m.map(to))};
+}
+function make(b,date,fix){
+  const n=(Date.parse(date)-Date.parse('2026-12-26'))/86400000,plan=PLAN[weekday(date)],r=rng('rootboop-gen-4-'+date);
+  if(fix===undefined)fix=FIXES[n]||0;
+  let skip=fix>>3;
+  for(let t=0;t<40000;t++){const q=build(b,r,plan);if(q&&!skip--)return turn(q,fix&7)}
+  throw Error('Could not build a puzzle');
+}
+
+const level=weekday(today),difficulty=LEVELS[level].name,puzzle=make(base,today),{start,target,triple}=puzzle,rule=rules(base,target,triple),initialCount=count(start);
 
 // Saved progress and lifetime statistics.
 const int=n=>Number.isSafeInteger(n)&&n>=0?n:0,date=d=>typeof d==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(d)?d:'';
 function parse(raw){try{const o=JSON.parse(raw);return o&&typeof o==='object'&&!Array.isArray(o)?o:{}}catch{return {}}}
-function read(){try{return localStorage.getItem(KEY)}catch{return null}}
-function validGrid(g,b){return Array.isArray(g)&&g.length===25&&g.every(v=>Number.isSafeInteger(v)&&v>=0&&(!v||v>=b&&v/b<=128&&Number.isInteger(Math.log2(v/b))))&&sum(g)===target/base*b}
+function read(){try{return localStorage.getItem(KEY)??localStorage.getItem(PREVIOUS_KEY)??localStorage.getItem(OLD_KEY)??localStorage.getItem(WEEKLY_KEY)??localStorage.getItem(LEGACY_KEY)}catch{return null}}
+function validGrid(g){return Array.isArray(g)&&g.length===25&&g.every((v,i)=>(v===BLOCK)===(start[i]===BLOCK)&&(v===0||v===BLOCK||SPECIAL.includes(v)||rule.allowed(v)))}
+function validStep(a,b){
+  let from=-1,to=-1;
+  for(let i=0;i<25;i++)if(a[i]!==b[i]){if(b[i]===0&&active(a[i])&&from<0)from=i;else if(active(b[i])&&to<0)to=i;else return false;}
+  if(from<0)return false;
+  // A neutral Freebie may disappear without changing the destination number.
+  if(to<0)return near(from).some(j=>move(a,from,j,rule)===a[j]&&numeric(a[j]));
+  return move(a,from,to,rule)===b[to];
+}
+function validHistory(hist,grid){
+  if(!validGrid(grid)||!Array.isArray(hist)||hist.length!==initialCount-count(grid)||hist.length>initialCount-1)return false;
+  const states=[...hist,grid];
+  if(!states.every(validGrid)||states[0].some((v,i)=>v!==start[i]))return false;
+  // Older builds could continue merging after reaching the goal. Validate
+  // their legal moves, then restore only through the first winning state.
+  return states.every((g,i)=>!i||validStep(states[i-1],g));
+}
 function record(st){
   st.done=true;if(st.last!==today){st.streak=st.last===yesterday?st.streak+1:1;st.last=today}else st.streak=Math.max(1,st.streak);
   const t=st.totals;t.longest=Math.max(t.longest,st.streak);if(t.lastRecorded===today)return;
@@ -181,33 +320,48 @@ function record(st){
 }
 function restore(raw){
   const o=parse(raw),t=o.totals||{},solved=int(t.solved),streak=int(o.streak);
-  const st={version:2,date:today,base,grid:start.slice(),hist:[],undos:0,resets:0,ms:0,started:false,done:false,streak,last:date(o.last),totals:{solved,perfect:Math.min(solved,int(t.perfect)),totalMs:int(t.totalMs),bestMs:solved&&Number.isSafeInteger(t.bestMs)&&t.bestMs>=0?t.bestMs:null,longest:Math.max(streak,int(t.longest)),lastRecorded:date(t.lastRecorded)}};
-  const b=o.version===2?o.base:legacyBase;
-  if(o.date!==today||!Number.isInteger(b)||b<2||b>9||!validGrid(o.grid,b)||!Array.isArray(o.hist)||o.hist.length!==25-count(o.grid)||!o.hist.every((g,i)=>validGrid(g,b)&&count(g)===25-i))return st;
-  const scale=g=>g.map(v=>v/b*base);st.grid=scale(o.grid);st.hist=o.hist.map(scale);st.undos=int(o.undos);st.resets=int(o.resets);st.ms=o.version===2?int(o.ms):int(int(o.secs)*1000);st.started=Boolean(o.started||st.hist.length||st.undos||st.resets||st.ms);
-  if(count(st.grid)===1)record(st);return st;
+  const st={version:7,date:today,base,grid:start.slice(),hist:[],undos:0,resets:0,ms:0,started:false,done:false,streak,last:date(o.last),totals:{solved,perfect:Math.min(solved,int(t.perfect)),totalMs:int(t.totalMs),bestMs:solved&&Number.isSafeInteger(t.bestMs)&&t.bestMs>=0?t.bestMs:null,longest:Math.max(streak,int(t.longest)),lastRecorded:date(t.lastRecorded)}};
+  if(![6,7].includes(o.version)||o.date!==today||o.base!==base||!validHistory(o.hist,o.grid))return st;
+  st.grid=o.grid.slice();st.hist=o.hist.map(g=>g.slice());st.undos=int(o.undos);st.resets=int(o.resets);st.ms=int(o.ms);st.started=Boolean(o.started||st.hist.length||st.undos||st.resets||st.ms);
+  const firstWin=st.hist.findIndex(g=>won(g,target));
+  if(firstWin>=0){st.grid=st.hist[firstWin].slice();st.hist=st.hist.slice(0,firstWin);}
+  if(won(st.grid,target))record(st);return st;
 }
 let raw=read(),s=restore(raw),sel=null,drag=null,running=null,pending=0;
-const can=(a,b)=>a!==b&&s.grid[a]>0&&s.grid[a]===s.grid[b]&&near(a).includes(b),signature=()=>s.grid.join(','),streak=()=>s.last===today||s.last===yesterday?s.streak:0;
+const can=(a,b)=>Boolean(move(s.grid,a,b,rule)),signature=()=>s.grid.join(','),streak=()=>s.last===today||s.last===yesterday?s.streak:0;
 const clock=ms=>{const n=Math.floor(ms/1000),h=Math.floor(n/3600),m=Math.floor(n/60)%60;return(h?h+':'+String(m).padStart(2,'0'):m)+':'+String(n%60).padStart(2,'0')};
 function save(){try{const next=JSON.stringify(s);localStorage.setItem(KEY,next);raw=next;$('storage-note').hidden=true}catch{$('storage-note').hidden=false}}
-function refresh(){const next=read();if(next===null||next===raw||parse(next).date!==today)return;raw=next;const old=signature();s=restore(next);if(old!==signature()){clearDrag();sel=null;draw()}}
+function refresh(){let next;try{next=localStorage.getItem(KEY)}catch{return}if(next===null||next===raw||parse(next).date!==today)return;const parsed=parse(next);if(parsed.version!==7)return;raw=next;const old=signature(),done=s.done;s=restore(next);if(old!==signature()||done!==s.done){clearDrag();sel=null;draw();if(s.done&&!done)showScore()}if(s.done&&!parsed.done)save()}
 
-// Board, remaining moves and result dialogs.
+// Board feedback and result dialogs.
+const solutionCache=new Map();
+function stillSolvable(g){const k=g.join(',');if(!solutionCache.has(k)){if(solutionCache.size>=128)solutionCache.clear();solutionCache.set(k,solutionState(g,rule,target));}return solutionCache.get(k)}
+function riskyMove(g,a,b){
+  const v=move(g,a,b,rule);if(!v)return false;
+  const next=g.slice();next[a]=0;next[b]=v;
+  return stillSolvable(next)===false;
+}
 function status(){
-  const a=s.grid.map((v,i)=>v?i:-1).filter(i=>i>=0),n=a.length-1,left=n+' merge'+(n===1?'':'s')+' remaining';
-  if(!n)return ['Solved!','success'];
-  const seen=new Set([a[0]]);for(const i of seen)near(i).forEach(j=>{if(s.grid[j])seen.add(j)});
-  if(seen.size<a.length)return [left+' · Tile cut off. Try Undo.','warning'];
-  if(!a.some(i=>near(i).some(j=>can(i,j))))return [left+' · No matches. Try Undo.','warning'];
-  return [left,'normal'];
+  if(s.done||won(s.grid,target))return ['Solved!','success'];
+  if(stillSolvable(s.grid)===false)return ['No path to the final number. Try Undo.','warning'];
+  if(sel!==null&&near(sel).some(j=>can(sel,j)&&riskyMove(s.grid,sel,j)))return ['Amber outline = risky merge.','warning'];
+  return ['','idle'];
 }
 function stats(){const t=s.totals,v=clock(s.ms),k=streak(),perfect=s.done&&!s.undos&&!s.resets;
-  for(const [id,val] of Object.entries({stime:v,sundo:s.undos,sreset:s.resets,sstreak:k,'solved-total':t.solved,'perfect-total':t.perfect,'current-streak':k,'longest-streak':t.longest,'avg-time':t.solved?clock(t.totalMs/t.solved):'--','best-time':t.bestMs===null?'--':clock(t.bestMs),final:target,stitle:perfect?'Perfect Boop!':'Solved!',result:perfect?'No undos. No restarts. Nicely done!':'You cleared today’s base '+base+' board.'}))$(id).textContent=val;
+  for(const [id,val] of Object.entries({stime:v,sundo:s.undos,sreset:s.resets,sstreak:k,'solved-total':t.solved,'perfect-total':t.perfect,'current-streak':k,'longest-streak':t.longest,'avg-time':t.solved?clock(t.totalMs/t.solved):'--','best-time':t.bestMs===null?'--':clock(t.bestMs),final:target,stitle:perfect?'Perfect Boop!':'Solved!',result:perfect?'No undos. No restarts. Nicely done!':'You reached today’s final number: '+target+'.'}))$(id).textContent=val;
 }
 function draw(focus=null){
   const old=board.contains(document.activeElement)?Number(document.activeElement.dataset.i):null;board.replaceChildren();
-  s.grid.forEach((v,i)=>{const b=document.createElement('button');b.type='button';b.className='c';b.dataset.i=i;b.disabled=!v||s.done;if(v){b.textContent=v;b.classList.add('l'+Math.round(Math.log2(v/base)));b.setAttribute('aria-label',v+', row '+(Math.floor(i/5)+1)+', column '+(i%5+1));b.setAttribute('aria-pressed',String(sel===i))}else b.setAttribute('aria-label','Empty');if(sel===i)b.classList.add('sel');else if(sel!==null&&can(sel,i))b.classList.add('ok');b.onclick=e=>{if(e.detail===0)tap(i,true)};board.appendChild(b)});
+  s.grid.forEach((v,i)=>{
+    const b=document.createElement('button');b.type='button';b.className='c';b.dataset.i=i;b.disabled=!active(v)||s.done;
+    const pos=', row '+(Math.floor(i/5)+1)+', column '+(i%5+1);
+    if(numeric(v)){b.textContent=v;if(v>=1000)b.classList.add('long-number');b.classList.add('l'+Math.min(7,Math.max(0,Math.round(Math.log2(v/base)))));b.setAttribute('aria-label',v+pos)}
+    else if(v===BLOCK){b.textContent='■';b.classList.add('block');b.setAttribute('aria-label','Fixed block'+pos)}
+    else if(SPECIAL.includes(v)){const labels={[FREE]:'Freebie',[X2]:'Multiply by 2',[X3]:'Multiply by 3',[A2]:'Add 2',[A3]:'Add 3'};b.textContent=v===FREE?'FREE':v.replace('x','×');b.classList.add('special',v===FREE?'freebie':v.startsWith('x')?'multiply':'add');b.setAttribute('aria-label',labels[v]+pos)}
+    else b.setAttribute('aria-label','Empty'+pos);
+    if(active(v))b.setAttribute('aria-pressed',String(sel===i));
+    if(sel===i)b.classList.add('sel');else if(sel!==null&&can(sel,i)){const risk=riskyMove(s.grid,sel,i);b.classList.add(risk?'risk':'ok');if(risk)b.setAttribute('aria-label',b.getAttribute('aria-label')+', warning: target unreachable');}b.onclick=e=>{if(e.detail===0)tap(i,true)};board.appendChild(b)
+  });
   const [msg,kind]=status();$('message').textContent=msg;$('msg').dataset.kind=kind;$('undo').disabled=$('reset').disabled=!s.hist.length||s.done;$('resultsbtn').hidden=!s.done;stats();
   if(focus!==null||old!==null){const b=board.children[focus??old];(b&&!b.disabled?b:s.done?$('resultsbtn'):Array.from(board.children).find(x=>!x.disabled))?.focus({preventScroll:true})}
 }
@@ -219,32 +373,48 @@ function stopClock(){if(running!==null){pending+=Math.max(0,performance.now()-ru
 function startClock(){if(running===null&&s.started&&!s.done&&!document.hidden&&document.hasFocus()&&!document.querySelector('dialog[open]'))running=performance.now()}
 function commit(action=()=>false){
   stopClock();const run=()=>{if(key(new Date())!==today){location.reload();return}stopClock();refresh();let dirty=false;if(s.started&&!s.done){const n=Math.floor(pending);pending-=n;s.ms+=n;dirty=n>0}else pending=0;dirty=Boolean(action())||dirty;if(dirty)save();startClock();stats();countdown()};
-  if(navigator.locks?.request){let entered=false;try{navigator.locks.request('rootboop-state',()=>{entered=true;run()}).catch(e=>{if(!entered)run();else console.error(e)})}catch(e){if(!entered)run();else console.error(e)}}else run();
+  run();
 }
-function merge(a,b,keyboard=false){if(s.done||!can(a,b))return false;s.hist.push(s.grid.slice());s.grid[b]*=2;s.grid[a]=0;sel=null;s.started=true;if(count(s.grid)===1){record(s);pending=0;gtag('event','puzzle_solved',{base,undos:s.undos,restarts:s.resets,perfect:!s.undos&&!s.resets})}draw(keyboard?b:null);if(s.done)showScore();return true}
-function tap(i,keyboard=false){const expected=signature();commit(()=>{if(s.done||!s.grid[i]||signature()!==expected)return false;const dirty=!s.started;s.started=true;if(sel!==null&&can(sel,i))return merge(sel,i,keyboard);sel=sel===i?null:i;draw(keyboard?i:null);return dirty})}
+function merge(a,b,keyboard=false){
+  if(s.done||won(s.grid,target))return false;
+  const value=move(s.grid,a,b,rule);if(!value)return false;
+  s.hist.push(s.grid.slice());s.grid[b]=value;s.grid[a]=0;sel=null;s.started=true;
+  // Only the number matters: the destination index, remaining tiles, and
+  // connectivity have no bearing on whether this is a win.
+  if(won(s.grid,target)){record(s);pending=0;gtag('event','puzzle_solved',{base,difficulty,undos:s.undos,restarts:s.resets,perfect:!s.undos&&!s.resets})}
+  draw(keyboard?b:null);if(s.done)showScore();return true;
+}
+function tap(i,keyboard=false){const expected=signature();commit(()=>{if(s.done||!active(s.grid[i])||signature()!==expected)return false;const dirty=!s.started;s.started=true;if(sel!==null&&can(sel,i))return merge(sel,i,keyboard);sel=sel===i?null:i;draw(keyboard?i:null);return dirty})}
 
 // Drag and tap controls.
 function cell(e){const c=document.elementFromPoint(e.clientX,e.clientY)?.closest('.c');return c&&board.contains(c)?Number(c.dataset.i):null}
-function clearDrag(){if(!drag)return;const {i,id}=drag;drag=null;const el=board.children[i];if(el){el.classList.remove('drag');el.style.transform=''}try{if(board.hasPointerCapture(id))board.releasePointerCapture(id)}catch{}}
-board.onpointerdown=e=>{if(!e.isPrimary||e.button!==0||drag)return;refresh();const i=cell(e);if(i===null||!s.grid[i]||s.done)return;drag={i,id:e.pointerId,x:e.clientX,y:e.clientY,moved:false};try{board.setPointerCapture(e.pointerId)}catch{}if(!s.started)commit(()=>{if(s.started||s.done)return false;s.started=true;return true})};
-board.onpointermove=e=>{if(!drag||drag.id!==e.pointerId)return;const x=e.clientX-drag.x,y=e.clientY-drag.y;if(drag.moved||Math.hypot(x,y)>8){drag.moved=true;const el=board.children[drag.i];el.classList.add('drag');el.style.transform=`translate(${x}px,${y}px)`}};
-board.onpointerup=e=>{if(!drag||drag.id!==e.pointerId)return;const {i,moved}=drag,b=cell(e),expected=signature();clearDrag();if(!moved&&b===i)return tap(i);commit(()=>{if(signature()!==expected||s.done)return false;if(b!==null&&can(i,b))return merge(i,b);sel=null;draw();return false})};
+function clearDrag(){if(!drag)return;const {i,id}=drag;drag=null;const el=board.children[i];if(el){el.classList.remove('drag');el.style.transform=''}for(const c of board.children)c.classList.remove('drop-ready','drop-hover');try{if(board.hasPointerCapture(id))board.releasePointerCapture(id)}catch{}}
+board.onpointerdown=e=>{if(!e.isPrimary||e.button!==0||drag)return;refresh();const i=cell(e);if(i===null||!active(s.grid[i])||s.done)return;drag={i,id:e.pointerId,x:e.clientX,y:e.clientY,moved:false,expected:signature()};try{board.setPointerCapture(e.pointerId)}catch{}if(!s.started)commit(()=>{if(s.started||s.done)return false;s.started=true;return true})};
+board.onpointermove=e=>{if(!drag||drag.id!==e.pointerId)return;const x=e.clientX-drag.x,y=e.clientY-drag.y;if(drag.moved||Math.hypot(x,y)>8){if(!drag.moved){drag.moved=true;if(sel!==null){sel=null;for(const c of board.children){c.classList.remove('sel','ok','risk');if(c.getAttribute('aria-pressed')!==null)c.setAttribute('aria-pressed','false');const label=c.getAttribute('aria-label');if(label?.endsWith(', warning: target unreachable'))c.setAttribute('aria-label',label.slice(0,-', warning: target unreachable'.length));}const [msg,kind]=status();$('message').textContent=msg;$('msg').dataset.kind=kind;}for(const j of near(drag.i))if(can(drag.i,j))board.children[j].classList.add('drop-ready')}const el=board.children[drag.i];el.classList.add('drag');el.style.transform=`translate(${x}px,${y}px)`;const hover=cell(e);for(const j of near(drag.i))board.children[j].classList.remove('drop-hover');if(hover!==null&&can(drag.i,hover))board.children[hover].classList.add('drop-hover')}};
+board.onpointerup=e=>{if(!drag||drag.id!==e.pointerId)return;const {i,moved,expected}=drag,b=cell(e);clearDrag();if(signature()!==expected)return;if(!moved&&b===i)return tap(i);commit(()=>{if(signature()!==expected||s.done)return false;if(b!==null&&can(i,b))return merge(i,b);sel=null;draw();return false})};
 board.onpointercancel=board.onlostpointercapture=e=>{if(drag?.id===e.pointerId){clearDrag();sel=null;draw()}};
+
+// Keyboard users may navigate tiles with arrow keys and cancel a selection with Escape.
+board.onkeydown=e=>{
+  if(s.done||!e.target?.classList.contains('c'))return;
+  if(e.key==='Escape'){if(sel!==null){e.preventDefault();sel=null;draw(Number(e.target.dataset.i))}return;}
+  const step={ArrowLeft:-1,ArrowRight:1,ArrowUp:-5,ArrowDown:5}[e.key];if(!step)return;
+  e.preventDefault();let i=Number(e.target.dataset.i);while(true){const j=i+step;if(!near(i).includes(j))return;if(active(s.grid[j])){board.children[j].focus({preventScroll:true});return;}i=j;}
+};
 
 // Buttons and dialogs. Help is always opened manually.
 function openDialog(id){stopClock();if(!$(id).open)$(id).showModal();commit()}
 $('helpbtn').onclick=()=>openDialog('help');$('statsbtn').onclick=()=>openDialog('lifetime');$('resultsbtn').onclick=()=>{refresh();showScore()};$('contactlink').onclick=e=>{e.preventDefault();openDialog('contact')};
 for(const [id,dialog] of Object.entries({hclose:'help',hgo:'help',close:'score',statsclose:'lifetime',statsdone:'lifetime','cancel-reset':'confirm',cclose:'contact'}))$(id).onclick=()=>$(dialog).close();
-for(const d of document.querySelectorAll('dialog')){d.addEventListener('close',()=>commit());d.addEventListener('click',e=>{if(e.target===d){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()}})}
+for(const d of document.querySelectorAll('dialog')){d.addEventListener('close',()=>commit());d.addEventListener('pointerdown',e=>{d.dataset.down=e.target===d?'1':''});d.addEventListener('click',e=>{if(e.target===d&&d.dataset.down){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()}})}
 $('undo').onclick=()=>commit(()=>{if(!s.hist.length||s.done)return false;clearDrag();s.grid=s.hist.pop();s.undos++;sel=null;draw();return true});
 $('reset').onclick=()=>{refresh();if(s.hist.length&&!s.done)openDialog('confirm')};
 $('confirm-reset').onclick=()=>{$('confirm').close();commit(()=>{if(!s.hist.length||s.done)return false;clearDrag();s.grid=start.slice();s.hist=[];s.resets++;sel=null;draw();return true})};
 
 // Native sharing with clipboard fallback.
 const flashes=new WeakMap();
-$('share').onclick=$('share2').onclick=async e=>{refresh();const b=e.currentTarget,n=25-count(s.grid),perfect=!s.undos&&!s.resets,head='Rootboop '+today+' (base '+base+')';
-  const text=head+'\n'+(s.done?`${perfect?'🏆 Perfect Boop!':'🟦 Solved!'}\n⏱️ Time: ${clock(s.ms)}\n↩️ Undos: ${s.undos}\n🔄 Restarts: ${s.resets}\n🔥 Streak: ${streak()}`:n?(24-n)+' merge'+(24-n===1?'':'s')+' remaining. Can you finish it?':'Can you solve today’s Rootboop?')+'\nhttps://rootboop.com/';gtag('event','share');
+$('share').onclick=$('share2').onclick=async e=>{refresh();const b=e.currentTarget,perfect=!s.undos&&!s.resets,head='Rootboop '+today+' ('+difficulty+' · base '+base+')';
+  const text=head+'\n'+(s.done?`${perfect?'🏆 Perfect Boop!':'🟦 Solved!'}\n⏱️ Time: ${clock(s.ms)}\n↩️ Undos: ${s.undos}\n🔄 Restarts: ${s.resets}\n🔥 Streak: ${streak()}`:'Can you solve today’s Rootboop?')+'\nhttps://rootboop.com/';gtag('event','share');
   if(navigator.share){try{await navigator.share({text});return}catch(err){if(err.name==='AbortError')return}}
   try{await navigator.clipboard.writeText(text);clearTimeout(flashes.get(b));b.querySelector('span').textContent='Copied!';b.classList.add('feedback');flashes.set(b,setTimeout(()=>{b.querySelector('span').textContent='Share';b.classList.remove('feedback')},1800))}catch{prompt('Copy your result:',text)}
 };
@@ -252,7 +422,7 @@ $('share').onclick=$('share2').onclick=async e=>{refresh();const b=e.currentTarg
 // Startup and browser lifecycle.
 window.addEventListener('storage',e=>{if(e.key===KEY||e.key===null){refresh();if(s.done||!s.started){stopClock();pending=0}else startClock();stats()}});
 for(const e of ['focus','blur','pagehide'])window.addEventListener(e,()=>commit());document.addEventListener('visibilitychange',()=>commit());
-$('base').textContent=$('base-small').textContent=base;$('target').textContent=target;$('date').textContent=new Date().toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'});
+$('difficulty').textContent=difficulty;$('base').textContent=$('base-small').textContent=base;$('target').textContent=target;$('date').textContent=new Date().toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'});
 draw();countdown();if(s.done)showScore();commit(()=>true);setInterval(()=>commit(),1000);
 </script>
 </body>

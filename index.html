@@ -316,11 +316,11 @@ function validHistory(hist,grid){
 function record(st){
   st.done=true;if(st.last!==today){st.streak=st.last===yesterday?st.streak+1:1;st.last=today}else st.streak=Math.max(1,st.streak);
   const t=st.totals;t.longest=Math.max(t.longest,st.streak);if(t.lastRecorded===today)return;
-  t.solved++;if(!st.undos&&!st.resets)t.perfect++;t.totalMs+=st.ms;t.bestMs=t.bestMs===null?st.ms:Math.min(t.bestMs,st.ms);t.lastRecorded=today;
+  t.solved++;if(!st.undos&&!st.resets)t.perfect++;t.totalMs+=st.ms;if(st.ms>0)t.bestMs=t.bestMs===null?st.ms:Math.min(t.bestMs,st.ms);t.lastRecorded=today;
 }
 function restore(raw){
   const o=parse(raw),t=o.totals||{},solved=int(t.solved),streak=int(o.streak);
-  const st={version:7,date:today,base,grid:start.slice(),hist:[],undos:0,resets:0,ms:0,started:false,done:false,streak,last:date(o.last),totals:{solved,perfect:Math.min(solved,int(t.perfect)),totalMs:int(t.totalMs),bestMs:solved&&Number.isSafeInteger(t.bestMs)&&t.bestMs>=0?t.bestMs:null,longest:Math.max(streak,int(t.longest)),lastRecorded:date(t.lastRecorded)}};
+  const st={version:7,date:today,base,grid:start.slice(),hist:[],undos:0,resets:0,ms:0,started:false,done:false,streak,last:date(o.last),totals:{solved,perfect:Math.min(solved,int(t.perfect)),totalMs:int(t.totalMs),bestMs:solved&&Number.isSafeInteger(t.bestMs)&&t.bestMs>0?t.bestMs:null,longest:Math.max(streak,int(t.longest)),lastRecorded:date(t.lastRecorded)}};
   if(![6,7].includes(o.version)||o.date!==today||o.base!==base||!validHistory(o.hist,o.grid))return st;
   st.grid=o.grid.slice();st.hist=o.hist.map(g=>g.slice());st.undos=int(o.undos);st.resets=int(o.resets);st.ms=int(o.ms);st.started=Boolean(o.started||st.hist.length||st.undos||st.resets||st.ms);
   const firstWin=st.hist.findIndex(g=>won(g,target));
@@ -369,8 +369,12 @@ function countdown(){const d=new Date();d.setHours(24,0,0,0);const m=Math.max(0,
 function showScore(){if(s.done){stats();countdown();if(!$('score').open)$('score').showModal()}}
 
 // Active-play timer and cross-tab writes.
+let away=false; // true after the window loses focus, until the player comes back
+window.addEventListener('blur',()=>{away=true});window.addEventListener('focus',()=>{away=false});
+document.addEventListener('pointerdown',()=>{away=false},true);document.addEventListener('keydown',()=>{away=false},true);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)away=false});
 function stopClock(){if(running!==null){pending+=Math.max(0,performance.now()-running);running=null}}
-function startClock(){if(running===null&&s.started&&!s.done&&!document.hidden&&document.hasFocus()&&!document.querySelector('dialog[open]'))running=performance.now()}
+function startClock(){if(running===null&&s.started&&!s.done&&!document.hidden&&!away&&!document.querySelector('dialog[open]'))running=performance.now()}
 function commit(action=()=>false){
   stopClock();const run=()=>{if(key(new Date())!==today){location.reload();return}stopClock();refresh();let dirty=false;if(s.started&&!s.done){const n=Math.floor(pending);pending-=n;s.ms+=n;dirty=n>0}else pending=0;dirty=Boolean(action())||dirty;if(dirty)save();startClock();stats();countdown()};
   run();
